@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17181b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LAPTOPCAR">
 <title>LAPTOPCAR - Orçamentos e OS</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
 <style>
 :root{--ink:#17181b;--steel:#8b9099;--mut:#5b616b;--line:#d4d7dc;--bg:#e9ebee;--wa:#128c4a;--r:8px}
 *{box-sizing:border-box}
@@ -282,7 +287,7 @@ function excluir(id){if(confirm('Excluir este documento?')){db=db.filter(o=>o.id
 /* ---------- PDF (mesmo visual do app) ---------- */
 function buildPDF(o,branco){
   const {jsPDF}=window.jspdf;
-  const doc=new jsPDF({unit:'mm',format:'a4'});
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
   const W=210,H=297,M=14,R=W-M;
   const INK=[23,24,27],STEEL=[139,144,153],GRAY=[91,97,107],SOFT=[240,242,244],LINE=[212,215,220],WHITE=[255,255,255],LIGHT=[176,182,191];
   const fill=c=>doc.setFillColor(c[0],c[1],c[2]);
@@ -524,6 +529,7 @@ setInterval(()=>sync(),120000);
 rasterLogo();renderBrand();carregarLogo();nova();hist();
 setStatus(cloud?'Nuvem ativa.':'Nuvem não configurada: os dados ficam só neste aparelho.');
 lerLinkCfg();sync();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* LAPTOPCAR - funciona sem internet. Troque o número da versão ao mudar este arquivo. */
-const V='laptopcar-v2';
-const ARQ=['./','./index.html','./logo-branca.png','./jspdf.umd.min.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const V='laptopcar-v3';
+const ARQ=['./','./index.html','./logo-branca.png','./logo-branca.svg','./jspdf.umd.min.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(ARQ.map(a=>c.add(a).catch(()=>{})))).then(()=>self.skipWaiting()));

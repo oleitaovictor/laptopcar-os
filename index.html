@@ -32,7 +32,8 @@ button.d{background:#fde2e2;padding:8px}
 .h small{color:var(--mut);display:block;margin-top:2px}
 .h .btns{display:flex;gap:6px;flex-shrink:0}
 .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#eceef2;margin-left:4px;vertical-align:middle}
-@media(max-width:560px){.g{grid-template-columns:1fr}header .info{display:none}.item{grid-template-columns:24px 1fr 90px 34px}}
+#cloudDot{margin-left:10px;cursor:pointer;font-size:20px;line-height:1;color:#9ca3af;padding:4px}
+@media(max-width:560px){#cloudDot{margin-left:auto}.g{grid-template-columns:1fr}header .info{display:none}.item{grid-template-columns:24px 1fr 90px 34px}}
 </style>
 </head>
 <body>
@@ -40,6 +41,7 @@ button.d{background:#fde2e2;padding:8px}
 <header>
   <div id="brandBox"></div>
   <div class="info" id="hInfo"></div>
+  <div id="cloudDot" onclick="toggleCloud()" title="Nuvem">☁</div>
 </header>
 
 <main>
@@ -81,7 +83,7 @@ button.d{background:#fde2e2;padding:8px}
 <div id="hist"></div>
 </section>
 
-<section>
+<section id="cloudSec" style="display:none">
 <h2>Backup na nuvem</h2>
 <div id="cloudStatus" style="font-size:13px;color:#6b7280"></div>
 <div class="bar">
@@ -380,7 +382,13 @@ function persist(){
   localStorage.setItem('dirty',JSON.stringify(dirty));
   localStorage.setItem('tomb',JSON.stringify(tomb));
 }
-function setStatus(t,erro){const e=$('cloudStatus');if(e){e.textContent=t;e.style.color=erro?'#b91c1c':'#6b7280'}}
+function setStatus(t,erro){
+  const e=$('cloudStatus');if(e){e.textContent=t;e.style.color=erro?'#b91c1c':'#6b7280'}
+  const d=$('cloudDot');
+  if(d){d.title=t;d.style.color=erro?'#ef4444':(t.startsWith('✓')?'#22c55e':'#9ca3af')}
+}
+function toggleCloud(){const s=$('cloudSec');const v=s.style.display==='none';s.style.display=v?'block':'none';
+  if(v)s.scrollIntoView({behavior:'smooth'})}
 function agendarSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(),800)}
 
 async function sync(manual){

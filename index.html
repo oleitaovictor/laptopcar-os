@@ -77,99 +77,97 @@ body:has(#splash){overflow:hidden}
 .sp-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}}
 @media(max-width:560px){.g{grid-template-columns:1fr}header .info{display:none}#cloudDot{margin-left:auto}.acoes{grid-template-columns:1fr}.item{grid-template-columns:22px 1fr 30px;grid-template-areas:'n d x' '. m .';gap:6px 4px;margin-bottom:14px}.item .n{grid-area:n;font-size:12px}.item>input{grid-area:d}.item .money{grid-area:m;max-width:170px}.item .x{grid-area:x}#brandBox img,#brandBox svg{height:50px}}
+header{position:sticky;top:0;z-index:70;height:68px;padding:0 12px;gap:10px}
+#menuBtn{background:none;border:0;color:#fff;min-height:44px;width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+#menuBtn i{display:block;width:22px;height:2px;background:#fff;box-shadow:0 7px 0 #fff,0 -7px 0 #fff}
+#menuBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{padding-bottom:130px}
+h1{font-size:20px;margin:2px 0 12px;font-weight:800;font-style:italic;letter-spacing:-.01em;line-height:1.2}
+#side{position:fixed;top:0;left:0;bottom:0;width:270px;background:#fff;border-right:1px solid var(--line);z-index:90;transform:translateX(-100%);transition:transform .2s;padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+#side.open{transform:none}
+#veil{position:fixed;inset:0;background:#0007;z-index:80;display:none}
+#veil.on{display:block}
+.mi{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;text-align:left;background:transparent;border:0;border-radius:var(--r);padding:0 14px;font-size:16px;font-weight:600;color:var(--ink)}
+.mi.on{background:var(--ink);color:#fff}
+.mi .n{background:#fff4d6;color:#6b4e00;font-size:12px;padding:2px 8px;border-radius:99px;font-weight:700}
+.mi:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#side .sep{height:1px;background:var(--line);margin:8px 4px}
+#side .rod{margin:4px 14px;font-size:12px;color:var(--steel)}
+@media(min-width:900px){
+  #menuBtn{display:none}
+  #side{top:68px;transform:none;z-index:60}
+  body{padding-left:270px}
+  header{margin-left:-270px;padding-left:282px}
+  .dock{left:270px!important}
+}
+button.sm{min-height:38px;font-size:14px;padding:0 12px}
+button.t{border:0;background:none;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:38px;padding:0 8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px}
+.chips button{min-height:36px;font-size:14px;white-space:nowrap;border-radius:99px;padding:0 14px;color:var(--mut)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.r1{font-weight:700}
+.r2{margin-top:3px}
+.r3{font-size:13px;color:var(--mut);margin-top:3px}
+.rr{text-align:right}
+.rv{font-weight:700;font-variant-numeric:tabular-nums}
+.tp{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:#e6e9ee;color:#3b4350;margin-left:6px;vertical-align:1px;font-style:normal}
+.sem{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:#fff4d6;color:#6b4e00;border:1px solid #ecd08a;margin-left:6px;vertical-align:1px}
+.plate{margin-left:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 12px;overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);min-height:44px;padding:0 12px;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.stats{display:flex;gap:28px;margin:2px 0 12px;flex-wrap:wrap}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{font-size:12px;color:var(--mut)}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;font-size:15px;margin:0}
+.dl dt{color:var(--mut);font-size:13px;padding-top:2px}
+.dl dd{margin:0;overflow-wrap:anywhere}
+.lk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.lk.ok{background:#f1f8f3;border-color:#cde6d5}
+.lk.warn{background:#fff4d6;border-color:#ecd08a;color:#6b4e00}
+.lk .grow{flex:1;min-width:180px}
+.check{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin:0;color:var(--ink);font-size:15px}
+.check input{width:20px;min-height:20px;height:20px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+#ac{position:fixed;z-index:200;background:#fff;border:1px solid var(--ink);border-radius:8px;max-height:270px;overflow:auto;display:none;box-shadow:0 6px 18px #0003}
+#ac .opt{padding:10px 12px;border-top:1px solid var(--line);cursor:pointer}
+#ac .opt:first-child{border-top:0}
+#ac .opt:hover{background:#f1f2f4}
+#ac .o1{font-weight:600}
+#ac .o2{font-size:12px;color:var(--mut);margin-top:1px}
+.dock{z-index:60}
+@media(max-width:560px){.dl{grid-template-columns:100px 1fr}}
 </style>
 </head>
 <body>
-
 <div id="splash" role="dialog" aria-label="LAPTOPCAR">
   <div class="sp-c"><img src="logo-branca.svg" alt="LAPTOPCAR Oficina Mecânica"><p>Orçamentos e ordens de serviço</p></div>
   <button class="sp-b" id="spBtn" onclick="entrar()">Acessar</button>
 </div>
 
 <header>
+  <button id="menuBtn" onclick="toggleMenu()" aria-label="Abrir menu"><i></i></button>
   <div id="brandBox"></div>
   <div class="info" id="hInfo"></div>
-  <div id="cloudDot" onclick="toggleCloud()" title="Nuvem" role="button" tabindex="0" aria-label="Backup na nuvem" onkeydown="if(event.key==='Enter')toggleCloud()">☁</div>
+  <div id="cloudDot" onclick="go('nuvem')" title="Nuvem" role="button" tabindex="0" aria-label="Backup na nuvem" onkeydown="if(event.key==='Enter')go('nuvem')">☁</div>
 </header>
 
-<main>
+<div id="veil" onclick="toggleMenu(false)"></div>
+<nav id="side" aria-label="Menu"></nav>
 
-<section>
-<h2 id="titulo">Novo documento</h2>
-<div class="seg" id="segTipo">
-  <button onclick="setTipo('Orçamento')" data-v="Orçamento">Orçamento</button>
-  <button onclick="setTipo('Ordem de Serviço')" data-v="Ordem de Serviço">Ordem de serviço</button>
-</div>
-<div class="g">
-  <div><label for="fSit">Situação</label>
-    <select id="fSit" data-f="status"><option>Aberto</option><option>Aprovado</option><option>Concluído</option><option>Entregue</option><option>Recusado</option></select></div>
-  <div><label for="fData">Data</label><input id="fData" data-f="data" type="date"></div>
-</div>
-</section>
+<main><div id="app"></div></main>
 
-<section>
-<h2>Cliente</h2>
-<label for="fCli">Nome</label><input id="fCli" data-f="cliente" autocomplete="off">
-<div class="g">
-  <div><label for="fTel">Telefone ou WhatsApp</label><input id="fTel" data-f="tel" type="tel" placeholder="(21) 99999-9999"></div>
-  <div><label for="fEnd">Endereço</label><input id="fEnd" data-f="endereco"></div>
-</div>
-</section>
-
-<section>
-<h2>Veículo</h2>
-<div class="g">
-  <div><label for="fVei">Modelo e ano</label><input id="fVei" data-f="veiculo" placeholder="Ex.: Fiat Uno 2012"></div>
-  <div><label for="fPla">Placa</label><input id="fPla" data-f="placa" style="text-transform:uppercase" maxlength="8"></div>
-</div>
-</section>
-
-<section>
-<h2 style="margin-bottom:12px">Serviços e peças</h2>
-<div id="itens"></div>
-<button class="add" onclick="addItem()">+ Adicionar item</button>
-<label for="fObs">Observações</label><textarea id="fObs" data-f="obs" rows="2"></textarea>
-</section>
-
-<section>
-<div class="acoes">
-  <button onclick="baixarPDF()">Gerar PDF</button>
-  <button class="w" onclick="enviar()">Enviar por WhatsApp</button>
-</div>
-<div class="links">
-  <button onclick="nova()">Novo documento</button>
-  <button onclick="pdfBranco()">Imprimir formulário em branco</button>
-</div>
-</section>
-
-<section>
-<h2>Documentos salvos</h2>
-<input id="busca" placeholder="Buscar por cliente, placa ou número" oninput="hist()" aria-label="Buscar documentos">
-<div id="hist"></div>
-</section>
-
-<section id="cloudSec" style="display:none">
-<h2>Backup na nuvem</h2>
-<div id="cloudStatus" style="font-size:13px;color:#5b616b;margin-bottom:10px"></div>
-<div class="acoes">
-  <button onclick="sync(true)">Sincronizar agora</button>
-  <button onclick="cfgUI()">Configurar</button>
-</div>
-<div class="links"><button onclick="copiarLink()">Copiar link de configuração</button></div>
-<div id="cfgBox" style="display:none">
-  <label for="cfgUrl">Link do Apps Script (termina em /exec)</label><input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-  <label for="cfgKey">Chave de acesso</label><input id="cfgKey" autocomplete="off">
-  <div style="margin-top:12px"><button class="p" onclick="salvarCfg()">Salvar configuração</button></div>
-</div>
-</section>
-
-</main>
-
-<div class="dock"><div>
+<div class="dock" id="dock" style="display:none"><div>
   <div><div class="tl">Total</div><div class="tv">R$ <span id="total">0,00</span></div></div>
   <button class="p" onclick="salvar()">Salvar</button>
 </div></div>
 
+<div id="ac"></div>
 <script>
 /* ===== DADOS FIXOS DA OFICINA (edite aqui se algum dia mudar) ===== */
 const OFICINA={
@@ -190,17 +188,39 @@ const LOGO_PDF='logo-branca.png';   /* mesma logo em PNG de alta resolução, pa
 
 const $=id=>document.getElementById(id);
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let db=L('db',[]);
-let seq=parseInt(localStorage.getItem('seq'))||(db.reduce((m,o)=>Math.max(m,parseInt(o.code)||0),0)+1);
-let cur;
-
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const hoje=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const num=n=>(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dt=s=>s?s.split('-').reverse().join('/'):'';
-const total=o=>o.itens.reduce((t,i)=>t+(+i.v||0),0);
+const total=o=>(o.itens||[]).reduce((t,i)=>t+(+i.v||0),0);
 const safe=s=>String(s||'').replace(/[–—]/g,'-');
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const dig=s=>String(s||'').replace(/\D/g,'');
+const plc=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const STOP=new Set(['da','de','do','dos','das','e','ltda','me','epp','sa','eireli']);
+const toks=s=>norm(s).split(' ').filter(t=>t&&!STOP.has(t));
+function nomeParecido(a,b){const A=toks(a),B=toks(b);if(!A.length||!B.length)return false;
+  return A.filter(t=>B.includes(t)).length>=Math.min(2,A.length,B.length)}
+let _last=0;
+const nid=()=>{let t=Date.now();if(t<=_last)t=_last+1;_last=t;return t};
+const anoDe=s=>(String(s||'').match(/(19|20)\d\d\s*$/)||[''])[0].trim();
+const semAno=s=>String(s||'').replace(/\s*(19|20)\d\d\s*$/,'').trim();
+
+/* dados */
+let db=L('db',[]);          /* documentos */
+let CL=L('clientes',[]);    /* clientes */
+let VE=L('veiculos',[]);    /* veículos */
+let seq=parseInt(localStorage.getItem('seq'))||(db.reduce((m,o)=>Math.max(m,parseInt(o.code)||0),0)+1);
 const codigo=()=>String(seq).padStart(4,'0');
+const cli=id=>CL.find(c=>c.id===id);
+const vei=id=>VE.find(v=>v.id===id);
+const docsDo=cid=>db.filter(d=>d.clienteId===cid);
+const plateChip=p=>`<span class="plate">${esc(p||'')}</span>`;
+let cur=null;   /* documento em edição */
+
+function toast(t){const d=document.createElement('div');d.textContent=t;
+  d.style.cssText='position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:300;max-width:90vw;text-align:center';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
 
 /* ---------- Logo ---------- */
 function logoSVG(ink,wheel){
@@ -239,67 +259,386 @@ function renderBrand(){
   $('hInfo').innerHTML=`${esc(OFICINA.tel1)}<br>${esc(OFICINA.tel2)}`;
 }
 
-/* ---------- Documento atual ---------- */
-function nova(){
-  cur={id:Date.now(),code:codigo(),tipo:'Orçamento',status:'Aberto',
-    cliente:'',tel:'',endereco:'',veiculo:'',placa:'',data:hoje(),itens:[{d:'',v:''}],obs:''};
-  preencher();
+
+/* ---------- Navegação ---------- */
+let V_={n:'doc'},docSujo=false;
+const MENU=[['doc','Novo documento'],['docs','Documentos'],['clientes','Clientes']];
+function menu(){
+  const sem=db.filter(d=>!d.clienteId).length;
+  const ativo=({doc:'doc',docs:'docs',cliente:'clientes',clientes:'clientes',cform:'clientes',veiculo:'clientes',vform:'clientes'})[V_.n];
+  $('side').innerHTML=MENU.map(([k,t])=>`<button class="mi ${ativo===k?'on':''}" onclick="go('${k}')">${t}${k==='docs'&&sem?`<span class="n" title="Documentos sem cadastro">${sem}</span>`:''}</button>`).join('')
+    +'<div class="sep"></div><div class="rod">O backup na nuvem fica no ☁ do cabeçalho.</div>';
 }
-function preencher(){
-  document.querySelectorAll('[data-f]').forEach(e=>e.value=cur[e.dataset.f]??'');
-  $('titulo').textContent=cur.tipo+' nº '+cur.code;
-  segTipo();itens();tot();
+function toggleMenu(f){const o=f===undefined?!$('side').classList.contains('open'):f;$('side').classList.toggle('open',o);$('veil').classList.toggle('on',o)}
+const VIEWS={doc:()=>vDoc(),docs:()=>vDocs(),clientes:()=>vClientes(),cliente:()=>vCliente(),cform:()=>vCForm(),veiculo:()=>vVeiculo(),vform:()=>vVForm(),nuvem:()=>vNuvem()};
+function go(n,p){
+  if(V_.n==='doc'&&docSujo&&cur&&(cur.cliente||cur.placa||cur.veiculo)){
+    if(!confirm('Há alterações não salvas neste documento. Sair mesmo assim?')){toggleMenu(false);return}
+  }
+  docSujo=false;V_=Object.assign({n},p||{});toggleMenu(false);closeAc();$('dock').style.display='none';
+  VIEWS[n]();menu();window.scrollTo(0,0);
 }
+function nova(){go('doc')}
+document.addEventListener('input',e=>{if(V_.n==='doc'&&e.target.closest&&e.target.closest('#app'))docSujo=true});
+
+/* ---------- Sugestões ao digitar ---------- */
+function closeAc(){const b=$('ac');if(b)b.style.display='none'}
+function acOpen(inp,items,pick){
+  const b=$('ac');if(!items.length){closeAc();return}
+  const r=inp.getBoundingClientRect();
+  b.style.display='block';b.style.left=r.left+'px';b.style.top=(r.bottom+2)+'px';b.style.width=r.width+'px';
+  b.innerHTML=items.map((it,i)=>`<div class="opt" data-i="${i}"><div class="o1">${it.t1}</div><div class="o2">${it.t2}</div></div>`).join('');
+  b._items=items;b._pick=pick;
+}
+$('ac').addEventListener('pointerdown',e=>{e.preventDefault();const o=e.target.closest('.opt');if(!o)return;const b=$('ac');const it=b._items[+o.dataset.i];closeAc();b._pick(it)});
+window.addEventListener('scroll',closeAc,true);
+const blurAc=()=>setTimeout(closeAc,120);
+
+/* ---------- Lista de documentos ---------- */
+function rowDoc(d){
+  return `<div class="row" role="button" tabindex="0" onclick="go('doc',{id:${d.id}})" onkeydown="if(event.key==='Enter')go('doc',{id:${d.id}})">
+   <div><div class="r1">${esc(d.cliente||'(sem nome)')}${d.clienteId?'':'<span class="sem">Sem cadastro</span>'}</div>
+   <div class="r2">${esc(d.veiculo)} ${d.placa?plateChip(d.placa):''}</div>
+   <div class="r3">${esc(d.tipo)} ${esc(d.code)}, ${dt(d.data)}</div></div>
+   <div class="rr"><div class="rv">R$ ${num(total(d))}</div><span class="st" data-s="${esc(d.status)}">${esc(d.status)}</span></div></div>`;
+}
+function vDocs(){
+  const f=V_.f||'todos',sem=db.filter(d=>!d.clienteId).length;
+  const F=[['todos','Todos'],['sem','Sem cadastro ('+sem+')'],['Aberto','Abertos'],['Aprovado','Aprovados'],['Concluído','Concluídos'],['Entregue','Entregues']];
+  $('app').innerHTML=`<div class="top"><h1>Documentos</h1><button class="p" onclick="go('doc')">+ Novo documento</button></div>
+  <section><input id="q" placeholder="Buscar por cliente, placa ou número" value="${esc(V_.q||'')}" oninput="V_.q=this.value;listaDocs()" aria-label="Buscar documentos">
+  <div class="chips" style="margin-top:10px">${F.map(([k,t])=>`<button class="${f===k?'on':''}" onclick="V_.f='${k}';vDocs()">${t}</button>`).join('')}</div>
+  <div id="lista"></div></section>`;
+  listaDocs();
+}
+function listaDocs(){
+  const f=V_.f||'todos',q=norm(V_.q||'');
+  const Ls=db.filter(d=>(f==='todos'||(f==='sem'?!d.clienteId:d.status===f))&&(!q||norm([d.cliente,d.placa,d.code,d.veiculo].join(' ')).includes(q))).sort((a,b)=>b.id-a.id);
+  $('lista').innerHTML=Ls.map(rowDoc).join('')||`<div class="vazio">${db.length?'Nada encontrado.':'Nenhum documento salvo. Toque em Novo documento.'}</div>`;
+}
+
+/* ---------- Formulário de documento ---------- */
+function novoDoc(base){return Object.assign({id:nid(),code:codigo(),tipo:'Orçamento',status:'Aberto',clienteId:null,veiculoId:null,cdoc:'',cliente:'',tel:'',endereco:'',veiculo:'',placa:'',data:hoje(),itens:[{d:'',v:''}],obs:''},base||{})}
+function vDoc(){
+  const p=V_;
+  if(p.id){cur=JSON.parse(JSON.stringify(db.find(d=>d.id===p.id)))}
+  else{
+    const b={};
+    if(p.clienteId){const c=cli(p.clienteId);Object.assign(b,{clienteId:c.id,cliente:c.nome,tel:c.tel,endereco:c.endereco,cdoc:c.doc||''})}
+    if(p.veiculoId){const v=vei(p.veiculoId);Object.assign(b,{veiculoId:v.id,veiculo:`${v.modelo} ${v.ano}`.trim(),placa:v.placa})}
+    cur=novoDoc(b);
+  }
+  const salvo=db.some(d=>d.id===cur.id);
+  $('app').innerHTML=`${(p.back||p.id)?`<div class="top"><button class="sm" onclick="${p.back?`go('${p.back}',${esc(JSON.stringify(p.backp||{}))})`:`go('docs')`}">Voltar</button></div>`:''}
+  <section><h1 id="titulo"></h1>
+   <div class="seg" id="segTipo"><button onclick="setTipo('Orçamento')" data-v="Orçamento">Orçamento</button><button onclick="setTipo('Ordem de Serviço')" data-v="Ordem de Serviço">Ordem de serviço</button></div>
+   <div class="g"><div><label for="fSit">Situação</label><select id="fSit" onchange="cur.status=this.value"><option>Aberto</option><option>Aprovado</option><option>Concluído</option><option>Entregue</option><option>Recusado</option></select></div>
+   <div><label for="fData">Data</label><input id="fData" type="date" onchange="cur.data=this.value"></div></div></section>
+  <section><h2>Cliente</h2>
+   <label for="fCli">Nome</label><input id="fCli" autocomplete="off" placeholder="Digite para buscar ou escreva um novo" oninput="onCli(this)" onfocus="onCli(this)" onblur="blurAc()">
+   <div class="g"><div><label for="fTel">Telefone ou WhatsApp</label><input id="fTel" type="tel" autocomplete="off" placeholder="(21) 99999-9999" oninput="cur.tel=this.value;renderLink()"></div>
+   <div><label for="fEnd">Endereço</label><input id="fEnd" autocomplete="off" oninput="cur.endereco=this.value"></div></div>
+   <div id="linkBox"></div></section>
+  <section><h2>Veículo</h2>
+   <div class="g"><div><label for="fPla">Placa</label><input id="fPla" autocomplete="off" maxlength="8" style="text-transform:uppercase" placeholder="Digite a placa" oninput="onPla(this)" onfocus="onPla(this)" onblur="blurAc()"></div>
+   <div><label for="fVei">Modelo e ano</label><input id="fVei" autocomplete="off" placeholder="Ex.: Fiat Uno 2012" oninput="onVei(this)" onfocus="onVei(this)" onblur="blurAc()"></div></div></section>
+  <section><h2 style="margin-bottom:12px">Serviços e peças</h2><div id="itens"></div>
+   <button class="add" onclick="addItem()">+ Adicionar item</button>
+   <label for="fObs">Observações</label><textarea id="fObs" rows="2" oninput="cur.obs=this.value"></textarea></section>
+  <section><div class="acoes"><button onclick="baixarPDF()">Gerar PDF</button><button class="w" onclick="enviar()">Enviar por WhatsApp</button></div>
+   <div class="links"><button onclick="go('doc')">Novo documento</button><button onclick="pdfBranco()">Imprimir formulário em branco</button>${salvo?'<button class="del2" onclick="excluir(cur.id)" style="color:#9b1c1c">Excluir este documento</button>':''}</div></section>`;
+  $('dock').style.display='block';
+  $('fSit').value=cur.status;$('fData').value=cur.data;$('fCli').value=cur.cliente;$('fTel').value=cur.tel;$('fEnd').value=cur.endereco;
+  $('fPla').value=cur.placa;$('fVei').value=cur.veiculo;$('fObs').value=cur.obs;
+  titDoc();segTipo();itens();renderLink();
+}
+function titDoc(){$('titulo').textContent=`${cur.tipo} nº ${cur.code}`}
 function segTipo(){document.querySelectorAll('#segTipo button').forEach(b=>{const on=b.dataset.v===cur.tipo;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function setTipo(v){cur.tipo=v;$('titulo').textContent=cur.tipo+' nº '+cur.code;segTipo()}
-document.addEventListener('input',e=>{
-  const f=e.target.dataset.f;
-  if(f){cur[f]=f==='placa'?e.target.value.toUpperCase():e.target.value;
-    if(f==='tipo')$('titulo').textContent=cur.tipo+' nº '+cur.code}
-});
+function setTipo(v){cur.tipo=v;docSujo=true;titDoc();segTipo()}
 function itens(){
-  $('itens').innerHTML=cur.itens.map((it,i)=>`<div class="item">
-    <span class="n">${String(i+1).padStart(2,'0')}</span>
+  $('itens').innerHTML=cur.itens.map((it,i)=>`<div class="item"><span class="n">${String(i+1).padStart(2,'0')}</span>
     <input value="${esc(it.d)}" placeholder="Serviço ou peça" aria-label="Descrição do item ${i+1}" oninput="cur.itens[${i}].d=this.value">
     <div class="money"><i>R$</i><input type="number" inputmode="decimal" step="0.01" value="${esc(it.v)}" placeholder="0,00" aria-label="Valor do item ${i+1}" oninput="cur.itens[${i}].v=this.value;tot()"></div>
     <button class="x" onclick="delItem(${i})" aria-label="Remover item ${i+1}">×</button></div>`).join('');
+  tot();
 }
-function addItem(){cur.itens.push({d:'',v:''});itens();
+function addItem(){cur.itens.push({d:'',v:''});docSujo=true;itens();
   const els=document.querySelectorAll('#itens .item>input');els[els.length-1].focus()}
-function delItem(i){cur.itens.splice(i,1);if(!cur.itens.length)cur.itens.push({d:'',v:''});itens();tot()}
+function delItem(i){cur.itens.splice(i,1);if(!cur.itens.length)cur.itens.push({d:'',v:''});docSujo=true;itens()}
 function tot(){$('total').textContent=num(total(cur))}
 
-/* ---------- Salvar / histórico ---------- */
+function onCli(inp){
+  cur.cliente=inp.value;
+  const c=cli(cur.clienteId);
+  if(c&&norm(c.nome)!==norm(inp.value)){
+    if(vei(cur.veiculoId)&&vei(cur.veiculoId).clienteId===c.id)cur.veiculoId=null;
+    cur.clienteId=null;renderLink();
+  }
+  const q=norm(inp.value),dq=dig(inp.value);
+  const Ls=!q?[]:CL.filter(c=>norm(c.nome).includes(q)||(dq.length>=3&&dig(c.doc).includes(dq))||(dq.length>=4&&dig(c.tel).includes(dq))).slice(0,6);
+  acOpen(inp,Ls.map(c=>({t1:esc(c.nome)+`<span class="tp">${c.tipo==='PJ'?'Empresa':'Pessoa'}</span>`,t2:VE.filter(v=>v.clienteId===c.id).length+' veículo(s)'+(c.doc?', '+esc(c.doc):''),c})),it=>pickCli(it.c));
+}
+function pickCli(c){
+  docSujo=true;
+  cur.clienteId=c.id;cur.cliente=c.nome;cur.tel=c.tel;cur.endereco=c.endereco;cur.cdoc=c.doc||'';
+  const v=vei(cur.veiculoId);if(v&&v.clienteId!==c.id)cur.veiculoId=null;
+  $('fCli').value=cur.cliente;$('fTel').value=cur.tel;$('fEnd').value=cur.endereco;
+  renderLink();$('fPla').focus();
+}
+function sugVei(q){
+  const cid=cur.clienteId,qn=norm(q),qp=plc(q);
+  let Ls=VE.filter(v=>!qn||plc(v.placa).includes(qp)||norm(v.modelo).includes(qn));
+  if(cid&&!qn)Ls=Ls.filter(v=>v.clienteId===cid);
+  if(cid)Ls.sort((a,b)=>(b.clienteId===cid)-(a.clienteId===cid));
+  return Ls.slice(0,7).map(v=>({t1:plateChip(v.placa)+' '+esc((v.modelo+' '+v.ano).trim()),t2:esc(cli(v.clienteId).nome)+(cid&&v.clienteId!==cid?' (outro cliente)':''),v}));
+}
+function onPla(inp){
+  cur.placa=inp.value.toUpperCase();
+  const v=vei(cur.veiculoId);if(v&&plc(v.placa)!==plc(inp.value))cur.veiculoId=null;
+  renderLink();acOpen(inp,sugVei(inp.value),it=>pickVei(it.v));
+}
+function onVei(inp){
+  cur.veiculo=inp.value;
+  const v=vei(cur.veiculoId);if(v&&norm(`${v.modelo} ${v.ano}`)!==norm(inp.value))cur.veiculoId=null;
+  renderLink();acOpen(inp,sugVei(inp.value),it=>pickVei(it.v));
+}
+function pickVei(v){
+  docSujo=true;
+  cur.veiculoId=v.id;cur.placa=v.placa;cur.veiculo=`${v.modelo} ${v.ano}`.trim();
+  if(cur.clienteId!==v.clienteId){const c=cli(v.clienteId);cur.clienteId=c.id;cur.cliente=c.nome;cur.tel=c.tel;cur.endereco=c.endereco;cur.cdoc=c.doc||'';
+    $('fCli').value=cur.cliente;$('fTel').value=cur.tel;$('fEnd').value=cur.endereco}
+  $('fPla').value=cur.placa;$('fVei').value=cur.veiculo;renderLink();
+}
+function achaCadastro(d){
+  const pl=plc(d.placa);
+  if(pl){const v=VE.find(x=>plc(x.placa)===pl);if(v)return{c:cli(v.clienteId),v,m:'placa'}}
+  const t=dig(d.tel);
+  if(t.length>=8){const c=CL.find(x=>dig(x.tel)===t);if(c)return{c,m:'telefone'}}
+  return null;
+}
+function renderLink(){
+  const box=$('linkBox');if(!box)return;
+  const c=cli(cur.clienteId),v=vei(cur.veiculoId);let h='';
+  if(c){
+    h+=`<div class="lk ok"><span class="grow"><b>Cliente cadastrado:</b> ${esc(c.nome)}</span><button class="t" onclick="go('cliente',{id:${c.id},tab:'docs'})">Abrir cadastro</button><button class="t" onclick="desvincular()">Desvincular</button></div>`;
+    if(v)h+=`<div class="lk ok"><span class="grow"><b>Veículo cadastrado:</b> ${plateChip(v.placa)} ${esc(v.modelo)}</span></div>`;
+    else if(plc(cur.placa)){
+      const ex=VE.find(x=>plc(x.placa)===plc(cur.placa));
+      if(!ex)h+=`<div class="lk warn"><span class="grow">Esta placa ainda não está na lista de veículos de ${esc(c.nome)}.</span><button class="sm" onclick="cadVeiculoDoDoc()">Cadastrar este veículo no cliente</button></div>`;
+      else if(ex.clienteId===c.id)h+=`<div class="lk warn"><span class="grow">Esta placa já está cadastrada neste cliente.</span><button class="sm" onclick="pickVei(vei(${ex.id}))">Vincular ao veículo</button></div>`;
+      else h+=`<div class="lk warn"><span class="grow">Esta placa pertence a <b>${esc(cli(ex.clienteId).nome)}</b>.</span><button class="sm" onclick="pickVei(vei(${ex.id}))">Vincular a ele</button></div>`;
+    }
+  }else{
+    const m=cur._ign?null:achaCadastro(cur);
+    if(m)h+=`<div class="lk warn"><span class="grow">${m.m==='placa'?'Esta placa pertence a':'Este telefone é de'} <b>${esc(m.c.nome)}</b>. Vincular?</span><button class="sm p" onclick="vincSug()">Vincular</button><button class="t" onclick="cur._ign=true;renderLink()">Ignorar</button></div>`;
+    h+=`<div class="lk"><span class="grow"><span class="sem" style="margin:0">Sem cadastro</span> O documento sai normalmente sem vínculo.</span><button class="sm" onclick="cadClienteDoDoc()">Cadastrar este cliente</button></div>`;
+  }
+  box.innerHTML=h;
+}
+function vincSug(){const m=achaCadastro(cur);if(!m)return;if(m.v)pickVei(m.v);else pickCli(m.c)}
+function desvincular(){docSujo=true;cur.clienteId=null;cur.veiculoId=null;cur.cdoc='';renderLink()}
+function cadVeiculoDoDoc(){
+  const v={id:nid(),clienteId:cur.clienteId,modelo:semAno(cur.veiculo)||'Sem modelo',ano:anoDe(cur.veiculo),placa:plc(cur.placa),cor:'',obs:''};
+  marca('v',v);VE.push(v);cur.veiculoId=v.id;persist();renderLink();agendarSync();toast('Veículo cadastrado em '+cli(cur.clienteId).nome);
+}
 function salvar(silencioso){
-  if(!cur.cliente.trim()){alert('Informe o nome do cliente.');return false}
+  if(!cur.cliente.trim()){toast('Informe o nome do cliente.');return false}
   const i=db.findIndex(o=>o.id===cur.id);
   if(i<0&&db.some(o=>o.code===cur.code)){
     seq=db.reduce((m,o)=>Math.max(m,parseInt(o.code)||0),seq-1)+1;
-    cur.code=codigo();$('titulo').textContent=cur.tipo+' nº '+cur.code}
-  cur.updatedAt=Date.now();dirty[cur.id]=cur.updatedAt;delete tomb[cur.id];
-  const copia=JSON.parse(JSON.stringify(cur));
+    cur.code=codigo();titDoc()}
+  const c=cli(cur.clienteId);cur.cdoc=c?(c.doc||''):'';
+  marca('d',cur);
+  const copia=JSON.parse(JSON.stringify(cur));delete copia._ign;
   if(i<0){db.unshift(copia);seq=Math.max(seq,parseInt(copia.code)||0)+1;localStorage.setItem('seq',seq)}
   else db[i]=copia;
-  persist();hist();agendarSync();
+  persist();docSujo=false;menu();agendarSync();renderLink();
   if(!silencioso)toast('Salvo!');
   return true;
 }
-function toast(t){const d=document.createElement('div');d.textContent=t;
-  d.style.cssText='position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9';
-  document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
-function hist(){
-  const q=($('busca').value||'').toLowerCase();
-  const lista=db.filter(o=>!q||[o.cliente,o.placa,o.code,o.veiculo].join(' ').toLowerCase().includes(q));
-  $('hist').innerHTML=lista.map(o=>`<div class="h" role="button" tabindex="0" onclick="abrir(${o.id})" onkeydown="if(event.key==='Enter')abrir(${o.id})">
-      <div><div class="h1">${esc(o.cliente)}</div>
-        <div class="h2">${esc(o.veiculo)}${o.placa?`<span class="plate">${esc(o.placa)}</span>`:''}</div>
-        <div class="h3">${esc(o.tipo)} ${esc(o.code)}, ${dt(o.data)}</div></div>
-      <div class="hr"><div class="hv">R$ ${num(total(o))}</div><span class="st" data-s="${esc(o.status)}">${esc(o.status)}</span>
-        <button class="del" onclick="event.stopPropagation();excluir(${o.id})">Excluir</button></div></div>`).join('')
-    ||`<div class="vazio">${db.length?'Nada encontrado para essa busca.':'Nenhum documento salvo. Preencha o formulário e toque em Salvar.'}</div>`;
+function excluir(id){
+  if(!confirm('Excluir este documento?'))return;
+  apaga('d',id);persist();docSujo=false;agendarSync();go('docs');
 }
-function abrir(id){cur=JSON.parse(JSON.stringify(db.find(o=>o.id===id)));preencher();scrollTo({top:0,behavior:'smooth'})}
-function excluir(id){if(confirm('Excluir este documento?')){db=db.filter(o=>o.id!==id);const t=Date.now();tomb[id]=t;dirty[id]=t;persist();hist();agendarSync()}}
+/* cadastrar cliente a partir do documento */
+function cadClienteDoDoc(){
+  if(!salvar(true))return;
+  go('cform',{pre:{nome:cur.cliente,tel:cur.tel,endereco:cur.endereco,veiculo:cur.veiculo,placa:cur.placa},docId:cur.id});
+}
+
+/* ---------- Clientes ---------- */
+function vClientes(){
+  $('app').innerHTML=`<div class="top"><h1>Clientes</h1><button class="p" onclick="go('cform')">+ Novo cliente</button></div>
+  <section><input id="q" placeholder="Buscar por nome, CPF/CNPJ, telefone ou placa" value="${esc(V_.q||'')}" oninput="V_.q=this.value;listaClientes()" aria-label="Buscar clientes"><div id="lista" style="margin-top:6px"></div></section>`;
+  listaClientes();
+}
+function listaClientes(){
+  const q=norm(V_.q||''),dq=dig(V_.q||''),pq=plc(V_.q||'');
+  const Ls=CL.filter(c=>!q||norm(c.nome).includes(q)||(dq.length>=3&&(dig(c.doc).includes(dq)||dig(c.tel).includes(dq)))||VE.some(v=>v.clienteId===c.id&&pq.length>=3&&plc(v.placa).includes(pq))).sort((a,b)=>norm(a.nome).localeCompare(norm(b.nome)));
+  $('lista').innerHTML=Ls.map(c=>{const nv=VE.filter(v=>v.clienteId===c.id).length,nd=docsDo(c.id).length;
+    return `<div class="row" role="button" tabindex="0" onclick="go('cliente',{id:${c.id}})" onkeydown="if(event.key==='Enter')go('cliente',{id:${c.id}})">
+     <div><div class="r1">${esc(c.nome)}<span class="tp">${c.tipo==='PJ'?'Empresa':'Pessoa'}</span></div><div class="r3">${esc(c.doc||'Sem CPF/CNPJ')}</div><div class="r3">${esc(c.tel)}</div></div>
+     <div class="rr"><div class="r3">${nv} veículo${nv===1?'':'s'}</div><div class="r3">${nd} documento${nd===1?'':'s'}</div></div></div>`}).join('')
+    ||`<div class="vazio">${CL.length?'Nenhum cliente encontrado.':'Nenhum cliente cadastrado ainda. Toque em Novo cliente, ou cadastre a partir de um documento.'}</div>`;
+}
+function parecidos(c){
+  const placas=new Set(VE.filter(v=>v.clienteId===c.id).map(v=>plc(v.placa))),t=dig(c.tel);
+  return db.filter(d=>!d.clienteId).map(d=>{
+    let m=null;
+    if(plc(d.placa)&&placas.has(plc(d.placa)))m='mesma placa';
+    else if(t.length>=8&&dig(d.tel)===t)m='mesmo telefone';
+    else if(nomeParecido(d.cliente,c.nome))m='nome parecido';
+    return m?{d,m}:null}).filter(Boolean);
+}
+function vCliente(){
+  const c=cli(V_.id),tab=V_.tab||'dados';
+  const vs=VE.filter(v=>v.clienteId===c.id),ds=docsDo(c.id),pa=parecidos(c);
+  let corpo='';
+  if(tab==='dados'){
+    corpo=`<section><dl class="dl"><dt>Tipo</dt><dd>${c.tipo==='PJ'?'Empresa':'Pessoa física'}</dd>
+     <dt>${c.tipo==='PJ'?'CNPJ':'CPF'}</dt><dd>${esc(c.doc||'-')}</dd><dt>Telefone</dt><dd>${esc(c.tel||'-')}</dd><dt>E-mail</dt><dd>${esc(c.email||'-')}</dd>
+     <dt>Endereço</dt><dd>${esc(c.endereco||'-')}</dd>${c.tipo==='PJ'?`<dt>Contato</dt><dd>${esc(c.contato||'-')}</dd>`:''}<dt>Observações</dt><dd>${esc(c.obs||'-')}</dd></dl>
+     <div class="links"><button class="del2" style="color:#9b1c1c" onclick="excluirCliente(${c.id})">Excluir cliente</button></div></section>`;
+  }else if(tab==='veic'){
+    corpo=`<section><div class="top" style="margin-bottom:0"><h2>Veículos</h2><button class="sm" onclick="go('vform',{cid:${c.id}})">+ Adicionar veículo</button></div>
+     ${vs.map(v=>{const n=db.filter(d=>d.veiculoId===v.id).length;return `<div class="row" role="button" tabindex="0" onclick="go('veiculo',{id:${v.id}})" onkeydown="if(event.key==='Enter')go('veiculo',{id:${v.id}})"><div><div class="r1">${plateChip(v.placa)} ${esc(v.modelo)}</div><div class="r3">${esc(v.ano)}${v.cor?', '+esc(v.cor):''}</div></div><div class="rr"><div class="r3">${n} documento${n===1?'':'s'}</div></div></div>`}).join('')||'<div class="vazio">Nenhum veículo cadastrado.</div>'}</section>`;
+  }else{
+    const fv=V_.fv||'todos';
+    const Ls=ds.filter(d=>fv==='todos'||(fv==='nenhum'?!d.veiculoId:d.veiculoId===+fv)).sort((a,b)=>b.id-a.id);
+    const fat=Ls.filter(d=>d.status==='Concluído'||d.status==='Entregue').reduce((t,d)=>t+total(d),0);
+    corpo=`${pa.length?`<section><h2>Possíveis documentos deste cliente</h2><div class="note">Documentos sem cadastro que parecem ser dele. Marque os que quer vincular. Placas novas entram na lista de veículos.</div>
+      ${pa.map(({d,m})=>`<label class="check"><input type="checkbox" class="pck" value="${d.id}" checked><span><b>${esc(d.cliente)}</b> ${d.placa?plateChip(d.placa):''}<br><span class="r3">${esc(d.tipo)} ${esc(d.code)}, ${m}</span></span><span class="rv">R$ ${num(total(d))}</span></label>`).join('')}
+      <div style="margin-top:10px"><button class="p" onclick="vincularMarcados(${c.id})">Vincular selecionados</button></div></section>`:''}
+     <section><div class="stats"><div><b>${Ls.length}</b><span>documento${Ls.length===1?'':'s'}</span></div><div><b>R$ ${num(fat)}</b><span>em concluídos e entregues</span></div></div>
+      <label for="fv" style="margin-top:0">Veículo</label><select id="fv" onchange="V_.fv=this.value;vCliente()"><option value="todos">Todos os veículos</option>${vs.map(v=>`<option value="${v.id}" ${String(v.id)===String(fv)?'selected':''}>${esc(v.placa)}, ${esc(v.modelo)}</option>`).join('')}<option value="nenhum" ${fv==='nenhum'?'selected':''}>Sem veículo cadastrado</option></select>
+      <div style="margin-top:8px">${Ls.map(rowDoc).join('')||'<div class="vazio">Nenhum documento.</div>'}</div></section>`;
+  }
+  $('app').innerHTML=`<div class="top"><button class="sm" onclick="go('clientes')">Voltar</button><div class="acts"><button class="sm" onclick="go('cform',{id:${c.id}})">Editar</button><button class="sm p" onclick="go('doc',{clienteId:${c.id},back:'cliente',backp:{id:${c.id},tab:'docs'}})">Novo documento</button></div></div>
+   <h1>${esc(c.nome)}<span class="tp">${c.tipo==='PJ'?'Empresa':'Pessoa'}</span></h1>
+   <div class="tabs"><button class="${tab==='dados'?'on':''}" onclick="go('cliente',{id:${c.id},tab:'dados'})">Dados</button>
+   <button class="${tab==='veic'?'on':''}" onclick="go('cliente',{id:${c.id},tab:'veic'})">Veículos (${vs.length})</button>
+   <button class="${tab==='docs'?'on':''}" onclick="go('cliente',{id:${c.id},tab:'docs',fv:'todos'})">Documentos (${ds.length}${pa.length?', +'+pa.length:''})</button></div>${corpo}`;
+}
+function vincularMarcados(cid){
+  const c=cli(cid);
+  const ids=[...document.querySelectorAll('.pck:checked')].map(e=>+e.value);if(!ids.length){toast('Marque ao menos um documento');return}
+  ids.forEach(id=>{const d=db.find(x=>x.id===id);d.clienteId=cid;d.cdoc=c.doc||'';
+    if(plc(d.placa)){let v=VE.find(x=>x.clienteId===cid&&plc(x.placa)===plc(d.placa));
+      if(!v){v={id:nid(),clienteId:cid,modelo:semAno(d.veiculo)||'Sem modelo',ano:anoDe(d.veiculo),placa:plc(d.placa),cor:'',obs:''};marca('v',v);VE.push(v)}
+      d.veiculoId=v.id}
+    marca('d',d)});
+  persist();agendarSync();menu();toast(ids.length+' documento(s) vinculado(s)');go('cliente',{id:cid,tab:'docs'});
+}
+function excluirCliente(id){
+  const c=cli(id);
+  if(docsDo(id).length){toast('Este cliente tem documentos. Não dá para excluir.');return}
+  if(!confirm('Excluir '+c.nome+' e os veículos dele?'))return;
+  VE.filter(v=>v.clienteId===id).forEach(v=>apaga('v',v.id));
+  apaga('c',id);persist();agendarSync();toast('Cliente excluído');go('clientes');
+}
+
+/* ---------- Formulário de cliente ---------- */
+let CF={},VF={};
+function vCForm(){
+  const ed=V_.id?cli(V_.id):null,pre=V_.pre||{};
+  CF=Object.assign({tipo:'PF',nome:pre.nome||'',doc:'',tel:pre.tel||'',email:'',endereco:pre.endereco||'',contato:'',obs:''},ed||{});
+  $('app').innerHTML=`<div class="top"><button class="sm" onclick="${ed?`go('cliente',{id:${ed.id}})`:(V_.docId?`go('doc',{id:${V_.docId}})`:`go('clientes')`)}">Cancelar</button></div>
+  <section><h1>${ed?'Editar cliente':'Novo cliente'}</h1>
+   <div class="seg" id="segc"><button onclick="CF.tipo='PF';cfTipo()" data-v="PF">Pessoa física</button><button onclick="CF.tipo='PJ';cfTipo()" data-v="PJ">Empresa</button></div>
+   <label for="cNome" id="lNome">Nome</label><input id="cNome" autocomplete="off" oninput="CF.nome=this.value">
+   <div class="g"><div><label for="cDoc" id="lDoc">CPF</label><input id="cDoc" inputmode="numeric" autocomplete="off" oninput="CF.doc=this.value"></div>
+   <div><label for="cTel">Telefone ou WhatsApp</label><input id="cTel" type="tel" autocomplete="off" oninput="CF.tel=this.value"></div></div>
+   <div class="g"><div><label for="cMail">E-mail</label><input id="cMail" type="email" autocomplete="off" oninput="CF.email=this.value"></div>
+   <div><label for="cEnd">Endereço</label><input id="cEnd" autocomplete="off" oninput="CF.endereco=this.value"></div></div>
+   <div id="boxContato"><label for="cCont">Contato responsável</label><input id="cCont" autocomplete="off" oninput="CF.contato=this.value"></div>
+   <label for="cObs">Observações</label><textarea id="cObs" rows="2" oninput="CF.obs=this.value"></textarea>
+   ${!ed&&plc(pre.placa)?`<div class="lk" style="margin-top:14px"><span class="grow">O veículo do documento (${plateChip(pre.placa)} ${esc(pre.veiculo)}) será cadastrado junto.</span></div>`:''}
+   <div id="dupBox"></div>
+   <div style="margin-top:14px"><button class="p" onclick="salvarCliente()">Salvar cliente</button></div></section>`;
+  $('cNome').value=CF.nome;$('cDoc').value=CF.doc;$('cTel').value=CF.tel;$('cMail').value=CF.email;$('cEnd').value=CF.endereco;$('cCont').value=CF.contato;$('cObs').value=CF.obs;cfTipo();
+}
+function cfTipo(){
+  document.querySelectorAll('#segc button').forEach(b=>b.classList.toggle('on',b.dataset.v===CF.tipo));
+  $('lNome').textContent=CF.tipo==='PJ'?'Razão social ou nome fantasia':'Nome';$('lDoc').textContent=CF.tipo==='PJ'?'CNPJ':'CPF';$('boxContato').style.display=CF.tipo==='PJ'?'block':'none';
+}
+function salvarCliente(forcar){
+  if(!CF.nome.trim()){toast('Informe o nome');return}
+  const ed=V_.id,dd=dig(CF.doc),dtl=dig(CF.tel);
+  if(!forcar){
+    const ex=CL.find(x=>x.id!==ed&&((dd.length>=11&&dig(x.doc)===dd)||(dtl.length>=8&&dig(x.tel)===dtl)||norm(x.nome)===norm(CF.nome)));
+    if(ex){const mot=(dd.length>=11&&dig(ex.doc)===dd)?'este '+(CF.tipo==='PJ'?'CNPJ':'CPF'):(dtl.length>=8&&dig(ex.tel)===dtl)?'este telefone':'este nome';
+      $('dupBox').innerHTML=`<div class="lk warn" style="margin-top:14px"><span class="grow">Já existe <b>${esc(ex.nome)}</b> com ${mot}. Usar esse cadastro?</span><button class="sm p" onclick="usarExistente(${ex.id})">Usar esse</button><button class="sm" onclick="salvarCliente(true)">Criar mesmo assim</button></div>`;return}
+  }
+  let c;
+  if(ed){c=cli(ed);Object.assign(c,CF)}else{c=Object.assign({},CF,{id:nid()});CL.push(c)}
+  marca('c',c);
+  const pre=V_.pre||{};
+  if(!ed&&plc(pre.placa)&&!VE.some(v=>plc(v.placa)===plc(pre.placa))){
+    const v={id:nid(),clienteId:c.id,modelo:semAno(pre.veiculo)||'Sem modelo',ano:anoDe(pre.veiculo),placa:plc(pre.placa),cor:'',obs:''};marca('v',v);VE.push(v)}
+  if(V_.docId)ligarDoc(V_.docId,c.id);
+  persist();agendarSync();menu();toast('Cliente salvo');go('cliente',{id:c.id,tab:ed?'dados':'docs',fv:'todos'});
+}
+function ligarDoc(docId,cid){
+  const d=db.find(x=>x.id===docId);if(!d)return;
+  d.clienteId=cid;d.cdoc=cli(cid).doc||'';
+  const v=VE.find(x=>x.clienteId===cid&&plc(x.placa)===plc(d.placa));if(v)d.veiculoId=v.id;
+  marca('d',d);
+}
+function usarExistente(id){
+  if(V_.docId){ligarDoc(V_.docId,id);persist();agendarSync();menu()}
+  go('cliente',{id,tab:'docs',fv:'todos'});
+}
+
+/* ---------- Veículos ---------- */
+function vVeiculo(){
+  const v=vei(V_.id),c=cli(v.clienteId),Ls=db.filter(d=>d.veiculoId===v.id).sort((a,b)=>b.id-a.id);
+  const fat=Ls.filter(d=>d.status==='Concluído'||d.status==='Entregue').reduce((t,d)=>t+total(d),0);
+  $('app').innerHTML=`<div class="top"><button class="sm" onclick="go('cliente',{id:${c.id},tab:'veic'})">Voltar</button><div class="acts"><button class="sm" onclick="go('vform',{id:${v.id},cid:${c.id}})">Editar</button><button class="sm p" onclick="go('doc',{clienteId:${c.id},veiculoId:${v.id},back:'veiculo',backp:{id:${v.id}}})">Novo documento</button></div></div>
+  <h1>${plateChip(v.placa)} ${esc(v.modelo)}</h1>
+  <section><dl class="dl"><dt>Cliente</dt><dd><button class="t" style="padding:0;min-height:0" onclick="go('cliente',{id:${c.id}})">${esc(c.nome)}</button></dd><dt>Ano</dt><dd>${esc(v.ano||'-')}</dd><dt>Cor</dt><dd>${esc(v.cor||'-')}</dd><dt>Observações</dt><dd>${esc(v.obs||'-')}</dd></dl>
+  <div class="links"><button class="del2" style="color:#9b1c1c" onclick="excluirVeiculo(${v.id})">Excluir veículo</button></div></section>
+  <section><div class="stats"><div><b>${Ls.length}</b><span>documento${Ls.length===1?'':'s'}</span></div><div><b>R$ ${num(fat)}</b><span>em concluídos e entregues</span></div></div>
+  <h2>Histórico do veículo</h2>${Ls.map(rowDoc).join('')||'<div class="vazio">Nenhum documento para este veículo.</div>'}</section>`;
+}
+function excluirVeiculo(id){
+  const v=vei(id);
+  if(db.some(d=>d.veiculoId===id)){toast('Este veículo tem documentos. Não dá para excluir.');return}
+  if(!confirm('Excluir o veículo '+v.placa+'?'))return;
+  const cid=v.clienteId;apaga('v',id);persist();agendarSync();toast('Veículo excluído');go('cliente',{id:cid,tab:'veic'});
+}
+function vVForm(){
+  const ed=V_.id?vei(V_.id):null;VF=Object.assign({modelo:'',ano:'',placa:'',cor:'',obs:''},ed||{});
+  $('app').innerHTML=`<div class="top"><button class="sm" onclick="${ed?`go('veiculo',{id:${ed.id}})`:`go('cliente',{id:${V_.cid},tab:'veic'})`}">Cancelar</button></div>
+  <section><h1>${ed?'Editar veículo':'Novo veículo'}</h1><div class="note" style="margin:-6px 0 6px">Cliente: ${esc(cli(V_.cid).nome)}</div>
+  <div class="g"><div><label for="vPla">Placa</label><input id="vPla" maxlength="8" style="text-transform:uppercase" autocomplete="off" oninput="VF.placa=this.value"></div>
+  <div><label for="vAno">Ano</label><input id="vAno" inputmode="numeric" maxlength="4" autocomplete="off" oninput="VF.ano=this.value"></div></div>
+  <label for="vMod">Modelo</label><input id="vMod" autocomplete="off" oninput="VF.modelo=this.value">
+  <label for="vCor">Cor</label><input id="vCor" autocomplete="off" oninput="VF.cor=this.value">
+  <label for="vObs">Observações</label><textarea id="vObs" rows="2" oninput="VF.obs=this.value"></textarea>
+  <div id="dupBox"></div><div style="margin-top:14px"><button class="p" onclick="salvarVeiculo()">Salvar veículo</button></div></section>`;
+  $('vPla').value=VF.placa;$('vAno').value=VF.ano;$('vMod').value=VF.modelo;$('vCor').value=VF.cor;$('vObs').value=VF.obs;
+}
+function salvarVeiculo(){
+  if(!VF.modelo.trim()||!plc(VF.placa)){toast('Informe a placa e o modelo');return}
+  const ex=VE.find(v=>v.id!==V_.id&&plc(v.placa)===plc(VF.placa));
+  if(ex){$('dupBox').innerHTML=`<div class="lk warn" style="margin-top:14px"><span class="grow">A placa ${plateChip(ex.placa)} já está cadastrada em <b>${esc(cli(ex.clienteId).nome)}</b>.</span></div>`;return}
+  let v;VF.placa=plc(VF.placa);
+  if(V_.id){v=vei(V_.id);Object.assign(v,VF)}else{v=Object.assign({},VF,{id:nid(),clienteId:V_.cid});VE.push(v)}
+  marca('v',v);persist();agendarSync();toast('Veículo salvo');go('veiculo',{id:v.id});
+}
+
+/* ---------- Nuvem (tela) ---------- */
+function vNuvem(){
+  $('app').innerHTML=`<div class="top"><h1>Backup na nuvem</h1></div>
+  <section><div id="cloudStatus" style="font-size:14px;margin-bottom:12px"></div>
+   <div class="acoes"><button onclick="sync(true)">Sincronizar agora</button><button onclick="copiarLink()">Copiar link de configuração</button></div></section>
+  <section><h2>Configuração deste aparelho</h2>
+   <label for="cfgUrl">Link do Apps Script (termina em /exec)</label><input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+   <label for="cfgKey">Chave de acesso</label><input id="cfgKey" autocomplete="off">
+   <div style="margin-top:12px"><button class="p" onclick="salvarCfg()">Salvar configuração</button></div></section>`;
+  if(cloud){$('cfgUrl').value=cloud.url;$('cfgKey').value=cloud.key}
+  setStatus(stTxt,stErr);
+}
 
 /* ---------- PDF (mesmo visual do app) ---------- */
 function buildPDF(o,branco){
@@ -359,7 +698,7 @@ function buildPDF(o,branco){
   doc.text(doc.splitTextToSize(safe(o.cliente||''),wL-10)[0]||'',M+5,y+13);
   doc.text(doc.splitTextToSize(safe(o.veiculo||''),wR-10)[0]||'',xR+5,y+13);
   font('normal',9);txt(INK);
-  doc.text('Tel: '+safe(o.tel||''),M+5,y+19.5);
+  {const dd=dig(o.cdoc||'');const tel='Tel: '+safe(o.tel||'')+(dd?'   |   '+(dd.length>11?'CNPJ':'CPF')+': '+safe(o.cdoc):'');doc.text(tel,M+5,y+19.5)}
   doc.text(doc.splitTextToSize('Endereço: '+safe(o.endereco||''),wL-10)[0],M+5,y+24.5);
   lab('Placa',xR+5,y+19.8);
   /* placa em selo, como no app */
@@ -433,7 +772,7 @@ function buildPDF(o,branco){
 }
 const nomeArq=o=>`${o.tipo==='Orçamento'?'Orcamento':'OS'}-${o.code}-${(o.placa||o.cliente||'').replace(/[^A-Za-z0-9]/g,'')}.pdf`;
 function baixarPDF(){
-  if(!cur.cliente.trim()){alert('Informe o nome do cliente.');return}
+  if(!cur.cliente.trim()){toast('Informe o nome do cliente.');return}
   buildPDF(cur).save(nomeArq(cur));
 }
 function pdfBranco(){
@@ -457,25 +796,39 @@ async function enviar(){
   alert('O PDF foi baixado. Anexe-o na conversa do WhatsApp que abriu.');
 }
 
+
 /* ---------- Nuvem (Google Apps Script + Planilhas Google) ---------- */
+/* três coleções: d = documentos, c = clientes, v = veículos */
+const COL={d:()=>db,c:()=>CL,v:()=>VE};
 let cloud=L('cloud',null);
-let dirty=L('dirty',{});   // id -> updatedAt pendente de envio
-let tomb=L('tomb',{});     // id -> data da exclusão
+let dirty=L('dirty',{});let tomb=L('tomb',{});
+/* migração do formato antigo (só documentos): id -> data */
+if(!('d' in dirty)&&!('c' in dirty)&&!('v' in dirty)){dirty={d:dirty,c:{},v:{}}}
+if(!('d' in tomb)&&!('c' in tomb)&&!('v' in tomb)){tomb={d:tomb,c:{},v:{}}}
+['d','c','v'].forEach(k=>{dirty[k]=dirty[k]||{};tomb[k]=tomb[k]||{}});
 let lastSync=parseInt(localStorage.getItem('lastSync'))||0;
-let syncing=false,syncTimer=null;
+let syncing=false,syncTimer=null,stTxt='',stErr=false;
 
 function persist(){
   localStorage.setItem('db',JSON.stringify(db));
+  localStorage.setItem('clientes',JSON.stringify(CL));
+  localStorage.setItem('veiculos',JSON.stringify(VE));
   localStorage.setItem('dirty',JSON.stringify(dirty));
   localStorage.setItem('tomb',JSON.stringify(tomb));
 }
+/* marca um registro como alterado (vai para a nuvem) */
+function marca(k,o){o.updatedAt=Date.now();dirty[k][o.id]=o.updatedAt;delete tomb[k][o.id]}
+/* exclui um registro (fica uma marca de exclusão para os outros aparelhos) */
+function apaga(k,id){
+  const arr=COL[k](),i=arr.findIndex(o=>o.id===id);if(i>=0)arr.splice(i,1);
+  const t=Date.now();tomb[k][id]=t;dirty[k][id]=t;
+}
 function setStatus(t,erro){
-  const e=$('cloudStatus');if(e){e.textContent=t;e.style.color=erro?'#b91c1c':'#6b7280'}
+  stTxt=t;stErr=!!erro;
+  const e=$('cloudStatus');if(e){e.textContent=t;e.style.color=erro?'#b91c1c':'#5b616b'}
   const d=$('cloudDot');
   if(d){d.title=t;d.style.color=erro?'#ef4444':(t.startsWith('✓')?'#22c55e':'#9ca3af')}
 }
-function toggleCloud(){const s=$('cloudSec');const v=s.style.display==='none';s.style.display=v?'block':'none';
-  if(v)s.scrollIntoView({behavior:'smooth'})}
 function agendarSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(),800)}
 
 async function sync(manual){
@@ -484,49 +837,61 @@ async function sync(manual){
   if(!navigator.onLine){setStatus('Sem internet. Sincroniza sozinho quando voltar.');return}
   syncing=true;setStatus('Sincronizando...');
   try{
-    const sent={};
-    const docs=Object.keys(dirty).map(id=>{
-      sent[id]=dirty[id];
-      return tomb[id]?{id:+id,updatedAt:dirty[id],deleted:true}:db.find(o=>String(o.id)===id);
-    }).filter(Boolean);
-    const r=await fetch(cloud.url,{method:'POST',body:JSON.stringify({key:cloud.key,since:lastSync,docs})});
+    const sent={d:{},c:{},v:{}},pay={key:cloud.key,since:lastSync};
+    const nomes={d:'docs',c:'clientes',v:'veiculos'};
+    for(const k of ['d','c','v']){
+      pay[nomes[k]]=Object.keys(dirty[k]).map(id=>{
+        sent[k][id]=dirty[k][id];
+        return tomb[k][id]?{id:+id,updatedAt:dirty[k][id],deleted:true}:COL[k]().find(o=>String(o.id)===id);
+      }).filter(Boolean);
+    }
+    const r=await fetch(cloud.url,{method:'POST',body:JSON.stringify(pay)});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error==='chave'?'chave incorreta':(j.error||'erro no servidor'));
-    for(const id in sent){if(dirty[id]===sent[id])delete dirty[id]}
-    j.docs.forEach(d=>{
-      const i=db.findIndex(o=>o.id===d.id);
-      const lt=i>=0?(db[i].updatedAt||0):0;
-      if(d.deleted){
-        if(i>=0&&lt<=d.updatedAt)db.splice(i,1);
-        tomb[d.id]=Math.max(tomb[d.id]||0,d.updatedAt);return}
-      if((tomb[d.id]||0)>=d.updatedAt)return;
-      if(i<0)db.push(d);else if(lt<d.updatedAt)db[i]=d;
-    });
+    const novo=(j.v||1)>=2;
+    for(const k of ['d','c','v']){
+      if(k!=='d'&&!novo)continue;   /* script antigo: não confirma clientes/veículos */
+      for(const id in sent[k]){if(dirty[k][id]===sent[k][id])delete dirty[k][id]}
+    }
+    const mescla=(k,lista)=>{
+      const arr=COL[k]();
+      (lista||[]).forEach(d=>{
+        const i=arr.findIndex(o=>o.id===d.id);
+        const lt=i>=0?(arr[i].updatedAt||0):0;
+        if(d.deleted){
+          if(i>=0&&lt<=d.updatedAt)arr.splice(i,1);
+          tomb[k][d.id]=Math.max(tomb[k][d.id]||0,d.updatedAt);return}
+        if((tomb[k][d.id]||0)>=d.updatedAt)return;
+        if(i<0)arr.push(d);else if(lt<d.updatedAt)arr[i]=d;
+      });
+    };
+    mescla('d',j.docs);mescla('c',j.clientes);mescla('v',j.veiculos);
     db.sort((a,b)=>b.id-a.id);
     lastSync=j.now;localStorage.setItem('lastSync',lastSync);
     const prox=db.reduce((m,o)=>Math.max(m,parseInt(o.code)||0),0)+1;
     if(prox>seq){seq=prox;localStorage.setItem('seq',seq)}
-    persist();hist();
-    setStatus('✓ Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+    persist();menu();
+    /* atualiza listas abertas sem mexer no que está sendo digitado */
+    if(['docs','clientes'].includes(V_.n)&&$('lista'))(V_.n==='docs'?listaDocs:listaClientes)();
+    if(novo)setStatus('✓ Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+    else setStatus('Documentos sincronizados. Atualize o script da nuvem para salvar também clientes e veículos.',true);
   }catch(e){
     setStatus('Falha ao sincronizar ('+e.message+'). Os dados continuam salvos neste aparelho.',true);
   }
   syncing=false;
 }
-function cfgUI(){
-  const b=$('cfgBox');b.style.display=b.style.display==='none'?'block':'none';
-  if(cloud){$('cfgUrl').value=cloud.url;$('cfgKey').value=cloud.key}
-}
 function aplicarCfg(c){
   cloud=c;localStorage.setItem('cloud',JSON.stringify(c));
   lastSync=0;localStorage.setItem('lastSync',0);
-  db.forEach(o=>{if(!o.updatedAt)o.updatedAt=Date.now();dirty[o.id]=o.updatedAt});
+  db.forEach(o=>{if(!o.updatedAt)o.updatedAt=Date.now();dirty.d[o.id]=o.updatedAt});
+  CL.forEach(o=>{if(!o.updatedAt)o.updatedAt=Date.now();dirty.c[o.id]=o.updatedAt});
+  VE.forEach(o=>{if(!o.updatedAt)o.updatedAt=Date.now();dirty.v[o.id]=o.updatedAt});
   persist();sync(true);
 }
 function salvarCfg(){
   const url=$('cfgUrl').value.trim(),key=$('cfgKey').value.trim();
   if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)||!key){alert('Informe o link do Apps Script (termina em /exec) e a chave.');return}
-  aplicarCfg({url,key});$('cfgBox').style.display='none';
+  aplicarCfg({url,key});
 }
 function copiarLink(){
   if(!cloud){alert('Configure a nuvem primeiro.');return}
@@ -544,9 +909,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setInterval(()=>sync(),120000);
 
 function entrar(){const e=$('splash');if(!e)return;e.classList.add('sai');setTimeout(()=>e.remove(),280)}
-rasterLogo();renderBrand();carregarLogo();nova();hist();
+rasterLogo();renderBrand();carregarLogo();
 setStatus(cloud?'Nuvem ativa.':'Nuvem não configurada: os dados ficam só neste aparelho.');
-lerLinkCfg();sync();
+go('doc');lerLinkCfg();sync();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

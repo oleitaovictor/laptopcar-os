@@ -1,5 +1,5 @@
 /* LAPTOPCAR - funciona sem internet. Troque o número da versão ao mudar este arquivo. */
-const V='laptopcar-v3';
+const V='laptopcar-v4';
 const ARQ=['./','./index.html','./logo-branca.png','./logo-branca.svg','./jspdf.umd.min.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{

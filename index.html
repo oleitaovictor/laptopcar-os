@@ -3,37 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17181b">
 <title>LAPTOPCAR - Orçamentos e OS</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-:root{--ink:#16181d;--mut:#6b7280;--line:#d8dce3;--acc:#d62828;--bg:#eef0f3}
+:root{--ink:#17181b;--steel:#8b9099;--mut:#5b616b;--line:#d4d7dc;--bg:#e9ebee;--wa:#128c4a;--r:8px}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
-header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--acc)}
-#brandBox svg{height:46px;width:auto;display:block}
-header img{height:46px;max-width:170px;object-fit:contain;background:#fff;border-radius:4px;padding:2px}
-header .info{margin-left:auto;text-align:right;font-size:11px;color:#cfd3da;line-height:1.5}
-main{max-width:780px;margin:auto;padding:12px}
-section{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
-h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
-label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font-size:16px;font-family:inherit;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.item{display:grid;grid-template-columns:30px 1fr 110px 36px;gap:6px;margin-bottom:6px;align-items:center}
-.item span{font-weight:700;text-align:center;color:var(--mut)}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:14px;cursor:pointer;background:#e5e7eb;color:var(--ink);font-weight:600}
-button.p{background:var(--ink);color:#fff}
-button.w{background:#25d366;color:#fff}
-button.d{background:#fde2e2;padding:8px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.total{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;border-top:2px solid var(--ink);margin-top:10px;padding-top:10px}
-.h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #eceef2}
-.h small{color:var(--mut);display:block;margin-top:2px}
-.h .btns{display:flex;gap:6px;flex-shrink:0}
-.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#eceef2;margin-left:4px;vertical-align:middle}
-#cloudDot{margin-left:10px;cursor:pointer;font-size:20px;line-height:1;color:#9ca3af;padding:4px}
-@media(max-width:560px){#cloudDot{margin-left:auto}.g{grid-template-columns:1fr}header .info{display:none}.item{grid-template-columns:24px 1fr 90px 34px}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--ink);padding:10px max(16px,calc((100% - 760px)/2 + 12px));display:flex;align-items:center;gap:14px}
+#brandBox img,#brandBox svg{height:54px;width:auto;display:block}
+header .info{margin-left:auto;text-align:right;font-size:12px;color:#aab0b9;line-height:1.55}
+#cloudDot{margin-left:6px;cursor:pointer;font-size:22px;line-height:1;color:#9ca3af;padding:8px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 120px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+h2{font-size:15px;font-weight:700;margin:0 0 4px}
+#titulo{font-size:26px;font-style:italic;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px #17181b22}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible,.h:focus-visible,#cloudDot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header #cloudDot:focus-visible{outline-color:#fff}
+button.p{background:var(--ink);border-color:var(--ink);color:#fff}
+button.w{background:var(--wa);border-color:var(--wa);color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eceef1;border-radius:10px;padding:3px;gap:3px;margin-bottom:2px}
+.seg button{border:0;background:transparent;color:var(--mut);min-height:42px;border-radius:8px}
+.seg button.on{background:var(--ink);color:#fff}
+.item{display:grid;grid-template-columns:26px 1fr 128px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.item .n{color:var(--steel);font-weight:700;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.money{position:relative}
+.money i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:var(--steel);pointer-events:none}
+.money input{padding-left:32px;padding-right:10px;text-align:right;font-variant-numeric:tabular-nums}
+.item .x{border:0;background:none;color:var(--steel);font-size:22px;padding:0;min-height:40px}
+button.add{width:100%;margin-top:2px;background:transparent;border:1.5px dashed var(--steel);color:var(--mut)}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.links button{border:0;background:none;color:var(--mut);text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px 0 0;font-weight:500}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.dock>div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.dock .tl{font-size:12px;color:var(--mut);line-height:1.1}
+.dock .tv{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.dock button{margin-left:auto;min-width:140px}
+.h{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.h1{font-weight:700}
+.h2{margin-top:3px}
+.h3{font-size:13px;color:var(--mut);margin-top:3px}
+.hr{text-align:right}
+.hv{font-weight:700;font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-top:4px;background:#e6e9ee;color:#3b4350}
+.st[data-s="Aprovado"]{background:#dbe8fb;color:#1d4ea0}
+.st[data-s="Concluído"]{background:#d9f0e1;color:#166534}
+.st[data-s="Entregue"]{background:var(--ink);color:#fff}
+.st[data-s="Recusado"]{background:#f8dcdc;color:#9b1c1c}
+.del{display:block;margin:2px 0 0 auto;border:0;background:none;color:#9b1c1c;font-size:13px;font-weight:500;min-height:36px;padding:0 0 0 12px}
+.plate{display:inline-block;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:3px 6px;border:1.5px solid var(--ink);border-top-width:4px;border-radius:4px;background:#fff;margin-left:4px;vertical-align:1px}
+.vazio{color:var(--mut);padding:10px 0 2px}
+#busca{margin-top:10px;margin-bottom:6px}
+@media(max-width:560px){.g{grid-template-columns:1fr}header .info{display:none}#cloudDot{margin-left:auto}.acoes{grid-template-columns:1fr}.item{grid-template-columns:22px 1fr 30px;grid-template-areas:'n d x' '. m .';gap:6px 4px;margin-bottom:14px}.item .n{grid-area:n;font-size:12px}.item>input{grid-area:d}.item .money{grid-area:m;max-width:170px}.item .x{grid-area:x}#brandBox img,#brandBox svg{height:50px}}
 </style>
 </head>
 <body>
@@ -41,64 +70,86 @@ button.d{background:#fde2e2;padding:8px}
 <header>
   <div id="brandBox"></div>
   <div class="info" id="hInfo"></div>
-  <div id="cloudDot" onclick="toggleCloud()" title="Nuvem">☁</div>
+  <div id="cloudDot" onclick="toggleCloud()" title="Nuvem" role="button" tabindex="0" aria-label="Backup na nuvem" onkeydown="if(event.key==='Enter')toggleCloud()">☁</div>
 </header>
 
 <main>
 
 <section>
 <h2 id="titulo">Novo documento</h2>
+<div class="seg" id="segTipo">
+  <button onclick="setTipo('Orçamento')" data-v="Orçamento">Orçamento</button>
+  <button onclick="setTipo('Ordem de Serviço')" data-v="Ordem de Serviço">Ordem de serviço</button>
+</div>
 <div class="g">
-  <div><label>Tipo</label>
-    <select data-f="tipo"><option>Orçamento</option><option>Ordem de Serviço</option></select></div>
-  <div><label>Situação</label>
-    <select data-f="status"><option>Aberto</option><option>Aprovado</option><option>Concluído</option><option>Entregue</option><option>Recusado</option></select></div>
-  <div><label>Cliente</label><input data-f="cliente" autocomplete="off"></div>
-  <div><label>Tel / WhatsApp do cliente</label><input data-f="tel" type="tel" placeholder="(21) 99999-9999"></div>
-  <div><label>Veículo</label><input data-f="veiculo" placeholder="Ex.: Fiat Uno 2012"></div>
-  <div><label>Placa</label><input data-f="placa" style="text-transform:uppercase" maxlength="8"></div>
-  <div><label>Data</label><input data-f="data" type="date"></div>
-  <div><label>Endereço do cliente</label><input data-f="endereco"></div>
+  <div><label for="fSit">Situação</label>
+    <select id="fSit" data-f="status"><option>Aberto</option><option>Aprovado</option><option>Concluído</option><option>Entregue</option><option>Recusado</option></select></div>
+  <div><label for="fData">Data</label><input id="fData" data-f="data" type="date"></div>
 </div>
 </section>
 
 <section>
-<h2>Discriminação dos serviços</h2>
+<h2>Cliente</h2>
+<label for="fCli">Nome</label><input id="fCli" data-f="cliente" autocomplete="off">
+<div class="g">
+  <div><label for="fTel">Telefone ou WhatsApp</label><input id="fTel" data-f="tel" type="tel" placeholder="(21) 99999-9999"></div>
+  <div><label for="fEnd">Endereço</label><input id="fEnd" data-f="endereco"></div>
+</div>
+</section>
+
+<section>
+<h2>Veículo</h2>
+<div class="g">
+  <div><label for="fVei">Modelo e ano</label><input id="fVei" data-f="veiculo" placeholder="Ex.: Fiat Uno 2012"></div>
+  <div><label for="fPla">Placa</label><input id="fPla" data-f="placa" style="text-transform:uppercase" maxlength="8"></div>
+</div>
+</section>
+
+<section>
+<h2 style="margin-bottom:12px">Serviços e peças</h2>
 <div id="itens"></div>
-<button onclick="addItem()">+ Adicionar item</button>
-<label>Observações</label><textarea data-f="obs" rows="2"></textarea>
-<div class="total"><span>TOTAL R$</span><span id="total">0,00</span></div>
-<div class="bar">
-  <button class="p" onclick="salvar()">💾 Salvar</button>
-  <button onclick="baixarPDF()">📄 Gerar PDF</button>
-  <button class="w" onclick="enviar()">📲 Enviar por WhatsApp</button>
-  <button onclick="nova()">➕ Novo</button>
-  <button onclick="pdfBranco()">🖨 Formulário em branco</button>
+<button class="add" onclick="addItem()">+ Adicionar item</button>
+<label for="fObs">Observações</label><textarea id="fObs" data-f="obs" rows="2"></textarea>
+</section>
+
+<section>
+<div class="acoes">
+  <button onclick="baixarPDF()">Gerar PDF</button>
+  <button class="w" onclick="enviar()">Enviar por WhatsApp</button>
+</div>
+<div class="links">
+  <button onclick="nova()">Novo documento</button>
+  <button onclick="pdfBranco()">Imprimir formulário em branco</button>
 </div>
 </section>
 
 <section>
 <h2>Documentos salvos</h2>
-<input id="busca" placeholder="Buscar por cliente, placa ou número..." oninput="hist()">
+<input id="busca" placeholder="Buscar por cliente, placa ou número" oninput="hist()" aria-label="Buscar documentos">
 <div id="hist"></div>
 </section>
 
 <section id="cloudSec" style="display:none">
 <h2>Backup na nuvem</h2>
-<div id="cloudStatus" style="font-size:13px;color:#6b7280"></div>
-<div class="bar">
-  <button onclick="sync(true)">🔄 Sincronizar agora</button>
-  <button onclick="cfgUI()">⚙ Configurar</button>
-  <button onclick="copiarLink()">🔗 Copiar link de configuração</button>
+<div id="cloudStatus" style="font-size:13px;color:#5b616b;margin-bottom:10px"></div>
+<div class="acoes">
+  <button onclick="sync(true)">Sincronizar agora</button>
+  <button onclick="cfgUI()">Configurar</button>
 </div>
+<div class="links"><button onclick="copiarLink()">Copiar link de configuração</button></div>
 <div id="cfgBox" style="display:none">
-  <label>Link do Apps Script (termina em /exec)</label><input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-  <label>Chave de acesso</label><input id="cfgKey" autocomplete="off">
-  <div class="bar"><button class="p" onclick="salvarCfg()">Salvar configuração</button></div>
+  <label for="cfgUrl">Link do Apps Script (termina em /exec)</label><input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+  <label for="cfgKey">Chave de acesso</label><input id="cfgKey" autocomplete="off">
+  <div style="margin-top:12px"><button class="p" onclick="salvarCfg()">Salvar configuração</button></div>
 </div>
 </section>
 
 </main>
+
+<div class="dock"><div>
+  <div><div class="tl">Total</div><div class="tv">R$ <span id="total">0,00</span></div></div>
+  <button class="p" onclick="salvar()">Salvar</button>
+</div></div>
 
 <script>
 /* ===== DADOS FIXOS DA OFICINA (edite aqui se algum dia mudar) ===== */
@@ -114,7 +165,8 @@ const OFICINA={
   cond:'Orçamento válido por 7 dias.'
 };
 /* Arquivo da logo (deve estar na mesma pasta do index.html) */
-const LOGO_ARQ='logo.png';
+const LOGO_ARQ='logo.png';          /* usada no PDF */
+const LOGO_HDR='logo-branca.png';   /* cabeçalho do app (fundo transparente) */
 /* ================================================================== */
 
 const $=id=>document.getElementById(id);
@@ -151,9 +203,11 @@ function rasterLogo(){
 }
 /* logo real (arquivo logo.png) */
 function carregarLogo(){
+  const hd=new Image();
+  hd.onload=()=>{$('brandBox').innerHTML=`<img src="${LOGO_HDR}" alt="LAPTOPCAR">`};
+  hd.src=LOGO_HDR;
   const img=new Image();
   img.onload=()=>{
-    $('brandBox').innerHTML=`<img src="${LOGO_ARQ}" alt="LAPTOPCAR">`;
     try{
       const c=document.createElement('canvas');
       c.width=img.naturalWidth;c.height=img.naturalHeight;
@@ -167,7 +221,7 @@ const logoAtual=()=>logoImg||logoVet;
 
 function renderBrand(){
   $('brandBox').innerHTML=logoSVG('#ffffff','#9ca3af');
-  $('hInfo').innerHTML=`${esc(OFICINA.slogan)}<br>${esc(OFICINA.tel1)} · ${esc(OFICINA.tel2)}`;
+  $('hInfo').innerHTML=`${esc(OFICINA.tel1)}<br>${esc(OFICINA.tel2)}`;
 }
 
 /* ---------- Documento atual ---------- */
@@ -179,8 +233,10 @@ function nova(){
 function preencher(){
   document.querySelectorAll('[data-f]').forEach(e=>e.value=cur[e.dataset.f]??'');
   $('titulo').textContent=cur.tipo+' nº '+cur.code;
-  itens();tot();
+  segTipo();itens();tot();
 }
+function segTipo(){document.querySelectorAll('#segTipo button').forEach(b=>{const on=b.dataset.v===cur.tipo;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function setTipo(v){cur.tipo=v;$('titulo').textContent=cur.tipo+' nº '+cur.code;segTipo()}
 document.addEventListener('input',e=>{
   const f=e.target.dataset.f;
   if(f){cur[f]=f==='placa'?e.target.value.toUpperCase():e.target.value;
@@ -188,13 +244,13 @@ document.addEventListener('input',e=>{
 });
 function itens(){
   $('itens').innerHTML=cur.itens.map((it,i)=>`<div class="item">
-    <span>${String(i+1).padStart(2,'0')}</span>
-    <input value="${esc(it.d)}" placeholder="Descrição do serviço / peça" oninput="cur.itens[${i}].d=this.value">
-    <input type="number" inputmode="decimal" step="0.01" value="${esc(it.v)}" placeholder="R$" oninput="cur.itens[${i}].v=this.value;tot()">
-    <button class="d" onclick="delItem(${i})" title="Remover">✕</button></div>`).join('');
+    <span class="n">${String(i+1).padStart(2,'0')}</span>
+    <input value="${esc(it.d)}" placeholder="Serviço ou peça" aria-label="Descrição do item ${i+1}" oninput="cur.itens[${i}].d=this.value">
+    <div class="money"><i>R$</i><input type="number" inputmode="decimal" step="0.01" value="${esc(it.v)}" placeholder="0,00" aria-label="Valor do item ${i+1}" oninput="cur.itens[${i}].v=this.value;tot()"></div>
+    <button class="x" onclick="delItem(${i})" aria-label="Remover item ${i+1}">×</button></div>`).join('');
 }
 function addItem(){cur.itens.push({d:'',v:''});itens();
-  const els=document.querySelectorAll('#itens .item input[placeholder^="Desc"]');els[els.length-1].focus()}
+  const els=document.querySelectorAll('#itens .item>input');els[els.length-1].focus()}
 function delItem(i){cur.itens.splice(i,1);if(!cur.itens.length)cur.itens.push({d:'',v:''});itens();tot()}
 function tot(){$('total').textContent=num(total(cur))}
 
@@ -214,16 +270,18 @@ function salvar(silencioso){
   return true;
 }
 function toast(t){const d=document.createElement('div');d.textContent=t;
-  d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9';
+  d.style.cssText='position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9';
   document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
 function hist(){
   const q=($('busca').value||'').toLowerCase();
   const lista=db.filter(o=>!q||[o.cliente,o.placa,o.code,o.veiculo].join(' ').toLowerCase().includes(q));
-  $('hist').innerHTML=lista.map(o=>`<div class="h"><div>
-      <b>#${o.code}</b> ${esc(o.cliente)} <span class="tag">${esc(o.tipo)}</span> <span class="tag">${esc(o.status)}</span>
-      <small>${esc(o.veiculo)} ${o.placa?'· '+esc(o.placa):''} · ${dt(o.data)} · R$ ${num(total(o))}</small></div>
-      <div class="btns"><button onclick="abrir(${o.id})">Abrir</button><button class="d" onclick="excluir(${o.id})">🗑</button></div></div>`).join('')
-    ||'<small style="color:#6b7280">Nenhum documento encontrado.</small>';
+  $('hist').innerHTML=lista.map(o=>`<div class="h" role="button" tabindex="0" onclick="abrir(${o.id})" onkeydown="if(event.key==='Enter')abrir(${o.id})">
+      <div><div class="h1">${esc(o.cliente)}</div>
+        <div class="h2">${esc(o.veiculo)}${o.placa?`<span class="plate">${esc(o.placa)}</span>`:''}</div>
+        <div class="h3">${esc(o.tipo)} ${esc(o.code)}, ${dt(o.data)}</div></div>
+      <div class="hr"><div class="hv">R$ ${num(total(o))}</div><span class="st" data-s="${esc(o.status)}">${esc(o.status)}</span>
+        <button class="del" onclick="event.stopPropagation();excluir(${o.id})">Excluir</button></div></div>`).join('')
+    ||`<div class="vazio">${db.length?'Nada encontrado para essa busca.':'Nenhum documento salvo. Preencha o formulário e toque em Salvar.'}</div>`;
 }
 function abrir(id){cur=JSON.parse(JSON.stringify(db.find(o=>o.id===id)));preencher();scrollTo({top:0,behavior:'smooth'})}
 function excluir(id){if(confirm('Excluir este documento?')){db=db.filter(o=>o.id!==id);const t=Date.now();tomb[id]=t;dirty[id]=t;persist();hist();agendarSync()}}

@@ -82,7 +82,7 @@ body:has(#splash){overflow:hidden}
 <body>
 
 <div id="splash" role="dialog" aria-label="LAPTOPCAR">
-  <div class="sp-c"><img src="logo-branca.png" alt="LAPTOPCAR Oficina Mecânica"><p>Orçamentos e ordens de serviço</p></div>
+  <div class="sp-c"><img src="logo-branca.svg" alt="LAPTOPCAR Oficina Mecânica"><p>Orçamentos e ordens de serviço</p></div>
   <button class="sp-b" id="spBtn" onclick="entrar()">Acessar</button>
 </div>
 
@@ -184,7 +184,8 @@ const OFICINA={
   cond:'Orçamento válido por 7 dias.'
 };
 /* Arquivo da logo (deve estar na mesma pasta do index.html) */
-const LOGO_HDR='logo-branca.png';   /* logo branca com fundo transparente: cabeçalho do app e do PDF */
+const LOGO_HDR='logo-branca.svg';   /* logo vetorial (nítida em qualquer tela): cabeçalho e tela de entrada */
+const LOGO_PDF='logo-branca.png';   /* mesma logo em PNG de alta resolução, para o PDF */
 /* ================================================================== */
 
 const $=id=>document.getElementById(id);
@@ -221,13 +222,15 @@ function rasterLogo(){
 }
 /* logo real (arquivo logo.png) */
 function carregarLogo(){
+  const hd=new Image();
+  hd.onload=()=>{$('brandBox').innerHTML=`<img src="${LOGO_HDR}" alt="LAPTOPCAR">`};
+  hd.src=LOGO_HDR;
   const img=new Image();
   img.onload=()=>{
-    $('brandBox').innerHTML=`<img src="${LOGO_HDR}" alt="LAPTOPCAR">`;
     try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
       c.getContext('2d').drawImage(img,0,0);logoImg=c.toDataURL('image/png')}catch(e){logoImg=null}
   };
-  img.src=LOGO_HDR;
+  img.src=LOGO_PDF;
 }
 const logoAtual=()=>logoImg||logoVet;
 

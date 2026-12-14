@@ -308,7 +308,7 @@ function buildPDF(o,branco){
   fill(INK);doc.rect(0,0,W,42,'F');
   fill(STEEL);doc.rect(0,42,W,1.2,'F');
   const lg=logoAtual();let ok=false;
-  if(lg){try{const p=doc.getImageProperties(lg);const maxH=27,maxW=66;
+  if(lg){try{const p=doc.getImageProperties(lg);const maxH=19,maxW=46;
     let w=maxH*p.width/p.height,h=maxH;if(w>maxW){w=maxW;h=maxW*p.height/p.width}
     doc.addImage(lg,p.fileType,M,(42-h)/2,w,h);ok=true}catch(e){}}
   if(!ok){txt(WHITE);font('bolditalic',26);doc.text(safe(OFICINA.nome),M,22);font('bolditalic',8);txt(LIGHT);doc.text(safe(OFICINA.sub),M,28)}
@@ -321,7 +321,7 @@ function buildPDF(o,branco){
   doc.splitTextToSize(safe(OFICINA.endereco),100).slice(0,2).forEach((l,i)=>doc.text(l,R,32.6+i*3.7,{align:'right'}));
 
   /* Título, data e situação */
-  txt(INK);font('bolditalic',21);doc.text(`${safe(tituloDoc)} nº ${o.code}`,M,60);
+  txt(INK);font('bolditalic',15);doc.text(`${safe(tituloDoc)} nº ${o.code}`,M,60);
   txt(GRAY);font('normal',8.8);
   if(branco)doc.text('Data: ____ / ____ / ________',R,54,{align:'right'});
   else{

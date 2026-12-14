@@ -165,8 +165,7 @@ const OFICINA={
   cond:'Orçamento válido por 7 dias.'
 };
 /* Arquivo da logo (deve estar na mesma pasta do index.html) */
-const LOGO_ARQ='logo.png';          /* usada no PDF */
-const LOGO_HDR='logo-branca.png';   /* cabeçalho do app (fundo transparente) */
+const LOGO_HDR='logo-branca.png';   /* logo branca com fundo transparente: cabeçalho do app e do PDF */
 /* ================================================================== */
 
 const $=id=>document.getElementById(id);
@@ -199,23 +198,17 @@ function rasterLogo(){
   const img=new Image();
   img.onload=()=>{try{const c=document.createElement('canvas');c.width=1560;c.height=570;
     c.getContext('2d').drawImage(img,0,0,1560,570);logoVet=c.toDataURL('image/png')}catch(e){}};
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSVG('#16181d','#8a8f98'));
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSVG('#ffffff','#9ca3af'));
 }
 /* logo real (arquivo logo.png) */
 function carregarLogo(){
-  const hd=new Image();
-  hd.onload=()=>{$('brandBox').innerHTML=`<img src="${LOGO_HDR}" alt="LAPTOPCAR">`};
-  hd.src=LOGO_HDR;
   const img=new Image();
   img.onload=()=>{
-    try{
-      const c=document.createElement('canvas');
-      c.width=img.naturalWidth;c.height=img.naturalHeight;
-      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0);
-      logoImg=c.toDataURL('image/jpeg',0.95);
-    }catch(e){logoImg=null}
+    $('brandBox').innerHTML=`<img src="${LOGO_HDR}" alt="LAPTOPCAR">`;
+    try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+      c.getContext('2d').drawImage(img,0,0);logoImg=c.toDataURL('image/png')}catch(e){logoImg=null}
   };
-  img.src=LOGO_ARQ;
+  img.src=LOGO_HDR;
 }
 const logoAtual=()=>logoImg||logoVet;
 
@@ -286,75 +279,91 @@ function hist(){
 function abrir(id){cur=JSON.parse(JSON.stringify(db.find(o=>o.id===id)));preencher();scrollTo({top:0,behavior:'smooth'})}
 function excluir(id){if(confirm('Excluir este documento?')){db=db.filter(o=>o.id!==id);const t=Date.now();tomb[id]=t;dirty[id]=t;persist();hist();agendarSync()}}
 
-/* ---------- PDF moderno ---------- */
+/* ---------- PDF (mesmo visual do app) ---------- */
 function buildPDF(o,branco){
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({unit:'mm',format:'a4'});
   const W=210,H=297,M=14,R=W-M;
-  const INK=[22,24,29],RED=[214,40,40],GRAY=[107,114,128],SOFT=[244,245,247],LINE=[222,225,230];
+  const INK=[23,24,27],STEEL=[139,144,153],GRAY=[91,97,107],SOFT=[240,242,244],LINE=[212,215,220],WHITE=[255,255,255],LIGHT=[176,182,191];
   const fill=c=>doc.setFillColor(c[0],c[1],c[2]);
   const txt=c=>doc.setTextColor(c[0],c[1],c[2]);
   const draw=c=>doc.setDrawColor(c[0],c[1],c[2]);
   const font=(s,z)=>{doc.setFont('helvetica',s);doc.setFontSize(z)};
+  const tituloDoc=branco?'Orçamento / Ordem de serviço':o.tipo;
+  const cond=(branco||o.tipo==='Orçamento')?OFICINA.cond:'';
 
-  const topBar=()=>{fill(RED);doc.rect(0,0,W,3,'F')};
-  const miniHead=()=>{topBar();font('bold',9);txt(INK);doc.text(`${safe(o.tipo)} nº ${o.code}`,M,12);
-    font('normal',9);txt(GRAY);doc.text(safe(o.cliente||''),R,12,{align:'right'})};
+  /* Páginas seguintes: faixa fina */
+  const miniHead=()=>{
+    fill(INK);doc.rect(0,0,W,14,'F');
+    txt(WHITE);font('bolditalic',11);doc.text(safe(OFICINA.nome),M,9);
+    font('bold',9);doc.text(`${safe(tituloDoc)} nº ${o.code}`,R,9,{align:'right'});
+  };
 
-  /* Cabeçalho */
-  topBar();
+  /* Cabeçalho grafite com a logo e os dados da oficina */
+  fill(INK);doc.rect(0,0,W,42,'F');
+  fill(STEEL);doc.rect(0,42,W,1.2,'F');
   const lg=logoAtual();let ok=false;
-  if(lg){try{const p=doc.getImageProperties(lg);const maxH=24,maxW=72;
+  if(lg){try{const p=doc.getImageProperties(lg);const maxH=27,maxW=66;
     let w=maxH*p.width/p.height,h=maxH;if(w>maxW){w=maxW;h=maxW*p.height/p.width}
-    doc.addImage(lg,p.fileType,M,8,w,h);ok=true}catch(e){}}
-  if(!ok){font('bolditalic',26);txt(INK);doc.text(safe(OFICINA.nome),M,22);font('bolditalic',8);txt(GRAY);doc.text(safe(OFICINA.sub),M,28)}
+    doc.addImage(lg,p.fileType,M,(42-h)/2,w,h);ok=true}catch(e){}}
+  if(!ok){txt(WHITE);font('bolditalic',26);doc.text(safe(OFICINA.nome),M,22);font('bolditalic',8);txt(LIGHT);doc.text(safe(OFICINA.sub),M,28)}
+  txt(WHITE);font('bold',9.5);doc.text(safe(OFICINA.slogan),R,11.5,{align:'right'});
+  txt(LIGHT);font('normal',7.6);
+  doc.text(safe(OFICINA.esp1),R,16.8,{align:'right'});
+  doc.text(safe(OFICINA.esp2),R,20.6,{align:'right'});
+  txt(WHITE);font('bold',9);doc.text(`WhatsApp  ${safe(OFICINA.tel1)}   |   ${safe(OFICINA.tel2)}`,R,27.5,{align:'right'});
+  txt(LIGHT);font('normal',7.6);
+  doc.splitTextToSize(safe(OFICINA.endereco),100).slice(0,2).forEach((l,i)=>doc.text(l,R,32.6+i*3.7,{align:'right'}));
 
-  txt(INK);font('bold',22);doc.text((branco?'ORÇAMENTO / OS':o.tipo).toUpperCase(),R,19,{align:'right'});
-  txt(RED);font('bold',12);doc.text('Nº '+o.code,R,26,{align:'right'});
-  txt(GRAY);font('normal',8.5);
-  if(!branco){doc.text(`Emitido em ${dt(o.data)}   ·   Situação: ${safe(o.status)}`,R,32,{align:'right'})}
-  else doc.text('Data: ____ / ____ / ________',R,32,{align:'right'});
-
-  /* Faixa de contato */
-  let y=40;
-  fill(SOFT);doc.roundedRect(M,y,R-M,21,2,2,'F');
-  fill(RED);doc.rect(M,y+3,1.2,15,'F');
-  txt(INK);font('bold',8.5);doc.text(safe(OFICINA.slogan).toUpperCase(),W/2,y+5.5,{align:'center'});
-  txt(GRAY);font('normal',7.8);
-  doc.text(doc.splitTextToSize(safe(OFICINA.esp1+'   |   '+OFICINA.esp2),R-M-10)[0],W/2,y+10,{align:'center'});
-  txt(INK);font('bold',8.5);doc.text(`WhatsApp  ${safe(OFICINA.tel1)}   |   ${safe(OFICINA.tel2)}`,W/2,y+14.8,{align:'center'});
-  txt(GRAY);font('normal',7.8);doc.text(doc.splitTextToSize(safe(OFICINA.endereco),R-M-10)[0],W/2,y+19,{align:'center'});
+  /* Título, data e situação */
+  txt(INK);font('bolditalic',21);doc.text(`${safe(tituloDoc)} nº ${o.code}`,M,60);
+  txt(GRAY);font('normal',8.8);
+  if(branco)doc.text('Data: ____ / ____ / ________',R,54,{align:'right'});
+  else{
+    doc.text(`Emitido em ${dt(o.data)}`,R,54,{align:'right'});
+    const st=safe(o.status||'');
+    const cor={Aberto:[[230,233,238],[59,67,80]],Aprovado:[[219,232,251],[29,78,160]],'Concluído':[[217,240,225],[22,101,52]],Entregue:[INK,WHITE],Recusado:[[248,220,220],[155,28,28]]}[st]||[[230,233,238],[59,67,80]];
+    font('bold',8.2);const w=doc.getTextWidth(st)+9;
+    fill(cor[0]);doc.roundedRect(R-w,57,w,6.4,3.2,3.2,'F');
+    txt(cor[1]);doc.text(st,R-w/2,61.3,{align:'center'});
+  }
 
   /* Cartões Cliente / Veículo */
-  y=66;const hC=27,wL=106,gap=4,xR=M+wL+gap,wR=R-xR;
-  fill(SOFT);doc.roundedRect(M,y,wL,hC,2,2,'F');doc.roundedRect(xR,y,wR,hC,2,2,'F');
-  const lab=(t,x,yy)=>{txt(GRAY);font('bold',6.8);doc.text(t,x,yy)};
-  lab('CLIENTE',M+5,y+6);lab('VEÍCULO',xR+5,y+6);
-  txt(INK);font('bold',11);
-  doc.text(doc.splitTextToSize(safe(o.cliente||''),wL-10)[0]||'',M+5,y+12.5);
-  doc.text(doc.splitTextToSize(safe(o.veiculo||''),wR-10)[0]||'',xR+5,y+12.5);
+  let y=69;const hC=29,wL=112,gap=4,xR=M+wL+gap,wR=R-xR;
+  fill(SOFT);doc.roundedRect(M,y,wL,hC,2.5,2.5,'F');doc.roundedRect(xR,y,wR,hC,2.5,2.5,'F');
+  const lab=(t,x,yy)=>{txt(GRAY);font('bold',7.2);doc.text(t,x,yy)};
+  lab('Cliente',M+5,y+6.5);lab('Veículo',xR+5,y+6.5);
+  txt(INK);font('bold',11.5);
+  doc.text(doc.splitTextToSize(safe(o.cliente||''),wL-10)[0]||'',M+5,y+13);
+  doc.text(doc.splitTextToSize(safe(o.veiculo||''),wR-10)[0]||'',xR+5,y+13);
   font('normal',9);txt(INK);
-  doc.text('Tel: '+safe(o.tel||''),M+5,y+18.5);
-  doc.text(doc.splitTextToSize('Endereço: '+safe(o.endereco||''),wL-10)[0],M+5,y+23.5);
-  lab('PLACA',xR+5,y+18.5);
-  font('bold',11);txt(INK);doc.text(safe(o.placa||''),xR+22,y+19);
+  doc.text('Tel: '+safe(o.tel||''),M+5,y+19.5);
+  doc.text(doc.splitTextToSize('Endereço: '+safe(o.endereco||''),wL-10)[0],M+5,y+24.5);
+  lab('Placa',xR+5,y+19.8);
+  /* placa em selo, como no app */
+  const pl=safe(o.placa||'');
+  font('bold',10.5);doc.setFont('courier','bold');
+  const pw=Math.max(26,doc.getTextWidth(pl)+8);
+  fill(WHITE);draw(INK);doc.setLineWidth(.4);doc.roundedRect(xR+20,y+15.4,pw,9,1,1,'FD');
+  fill(INK);doc.rect(xR+20.2,y+15.6,pw-.4,2.2,'F');
+  txt(INK);doc.text(pl,xR+20+pw/2,y+22.6,{align:'center'});
 
   /* Tabela */
   const cD=M+15,cV=R-36;
   const thead=yy=>{fill(INK);doc.roundedRect(M,yy,R-M,8,1.5,1.5,'F');
-    txt([255,255,255]);font('bold',7.8);
-    doc.text('ITEM',(M+cD)/2,yy+5.3,{align:'center'});
-    doc.text('DESCRIÇÃO DOS SERVIÇOS',cD+2,yy+5.3);
-    doc.text('VALOR',R-3,yy+5.3,{align:'right'});return yy+8};
+    txt(WHITE);font('bold',7.8);
+    doc.text('Item',(M+cD)/2,yy+5.3,{align:'center'});
+    doc.text('Serviços e peças',cD+2,yy+5.3);
+    doc.text('Valor',R-3,yy+5.3,{align:'right'});return yy+8};
   y=thead(y+hC+8);
-  const lista=branco?Array.from({length:14},()=>({d:'',v:''})):o.itens.filter(i=>i.d||+i.v);
+  const lista=branco?Array.from({length:11},()=>({d:'',v:''})):o.itens.filter(i=>i.d||+i.v);
   if(!lista.length)lista.push({d:'',v:''});
   const LIM=H-78;
   lista.forEach((it,i)=>{
     font('normal',9.5);
     const ln=doc.splitTextToSize(safe(it.d),cV-cD-6);
     const h=Math.max(9,ln.length*4.4+4.6);
-    if(y+h>LIM){doc.addPage();miniHead();y=thead(20)}
+    if(y+h>LIM){doc.addPage();miniHead();y=thead(22)}
     if(i%2===0){fill(SOFT);doc.rect(M,y,R-M,h,'F')}
     draw(LINE);doc.setLineWidth(.2);doc.line(M,y+h,R,y+h);
     txt(GRAY);font('bold',9);doc.text(String(i+1).padStart(2,'0'),(M+cD)/2,y+h/2+1.3,{align:'center'});
@@ -368,18 +377,18 @@ function buildPDF(o,branco){
   font('normal',9);
   const obsL=(!branco&&o.obs)?doc.splitTextToSize(safe(o.obs),R-M-84):[];
   font('italic',8);
-  const condL=OFICINA.cond?doc.splitTextToSize(safe(OFICINA.cond),R-M-84):[];
+  const condL=cond?doc.splitTextToSize(safe(cond),R-M-84):[];
   const leftH=(obsL.length?7+obsL.length*4.2:0)+(condL.length?condL.length*3.8+2:0);
   const blockH=Math.max(17,leftH);
-  if(y+blockH+42>H-14){doc.addPage();miniHead();y=22}
+  if(y+blockH+42>H-14){doc.addPage();miniHead();y=24}
   let ly=y;
-  if(obsL.length){txt(GRAY);font('bold',6.8);doc.text('OBSERVAÇÕES',M,ly+3);
+  if(obsL.length){txt(GRAY);font('bold',7.2);doc.text('Observações',M,ly+3);
     txt(INK);font('normal',9);doc.text(obsL,M,ly+8);ly+=7+obsL.length*4.2}
   if(condL.length){txt(GRAY);font('italic',8);doc.text(condL,M,ly+4)}
   const bx=R-76;
   fill(INK);doc.roundedRect(bx,y,76,17,2.5,2.5,'F');
-  txt([200,204,212]);font('bold',7.5);doc.text('TOTAL',bx+6,y+10.4);
-  txt([255,255,255]);font('bold',branco?11:16);
+  txt(LIGHT);font('bold',7.8);doc.text('Total',bx+6,y+10.4);
+  txt(WHITE);font('bold',branco?11:16);
   doc.text(branco?'R$':'R$ '+num(total(o)),R-6,y+11,{align:'right'});
 
   /* Assinaturas */
@@ -387,15 +396,15 @@ function buildPDF(o,branco){
   if(sy>H-18){doc.addPage();miniHead();sy=70}
   draw(INK);doc.setLineWidth(.3);doc.line(M,sy,M+74,sy);doc.line(R-74,sy,R,sy);
   txt(GRAY);font('normal',8.5);
-  doc.text('Assinatura do Cliente',M+37,sy+4.6,{align:'center'});
-  doc.text('Assinatura da Oficina',R-37,sy+4.6,{align:'center'});
+  doc.text('Assinatura do cliente',M+37,sy+4.6,{align:'center'});
+  doc.text('Assinatura da oficina',R-37,sy+4.6,{align:'center'});
 
   /* Rodapé e paginação */
   const np=doc.getNumberOfPages();
   for(let p=1;p<=np;p++){
     doc.setPage(p);draw(LINE);doc.setLineWidth(.2);doc.line(M,H-11,R,H-11);
     txt(GRAY);font('normal',7);
-    doc.text(safe(`${OFICINA.nome} · ${OFICINA.endereco}`),M,H-7);
+    doc.text(safe(`${OFICINA.nome} - ${OFICINA.endereco}`),M,H-7);
     doc.text(`Página ${p} de ${np}`,R,H-7,{align:'right'});
   }
   return doc;
@@ -422,9 +431,7 @@ async function enviar(){
     catch(e){if(e.name==='AbortError')return}
   }
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;a.click();
-  let n=(cur.tel||'').replace(/\D/g,'');
-  if(n&&!n.startsWith('55'))n='55'+n;
-  window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
   alert('O PDF foi baixado. Anexe-o na conversa do WhatsApp que abriu.');
 }
 
